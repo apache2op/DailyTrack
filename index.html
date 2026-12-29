@@ -1,97 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
-  <title>DailyTrack</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icons/192.png">
-  <!-- PNG Favicon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="icons/16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/180.png">
-
-  <!-- Optional: ICO fallback -->
-  <link rel="shortcut icon" href="icons/favicon.ico" type="image/x-icon">
-
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DailyTrack: Small habits, daily glow</title>
+  <meta name="description" content="DailyTrack is a local-first habit tracker. Track daily habits, keep fair streaks, write reflections and see patterns. Your data stays in this browser and the app works offline. No account needed.">
+  <meta name="theme-color" content="#FBF6EE">
+  <meta name="color-scheme" content="light dark">
+  <meta name="application-name" content="DailyTrack">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="DailyTrack">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/32.png">
+  <link rel="icon" type="image/png" sizes="18x18" href="./icons/18.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/180.png">
+  <link rel="preload" href="./assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Set the theme before first paint to avoid a flash of the wrong palette.
+    (function () {
+      try {
+        var pref = localStorage.getItem('dt.theme') || 'system';
+        var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.dataset.theme = dark ? 'dark' : 'light';
+        root.style.colorScheme = dark ? 'dark' : 'light';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#171310' : '#FBF6EE');
+      } catch (e) { /* private mode / storage blocked */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/views.css">
+  <link rel="stylesheet" href="./css/more-views.css">
+  <link rel="stylesheet" href="./css/dialogs.css">
 </head>
-
 <body>
-  
-
-
-
-  <div class="container">
-
-    <h1>Hello User</h1>
-    <h3>Welcome to Daily Track v2</h3>
-
-    <div class="controls">
-
-      <!-- ROW 1 -->
-      <div class="controls-top">
-
-        <div style="display:flex; align-items:center; gap:6px;">
-          <select id="yearSelect"></select>
-          <select id="monthSelect"></select>
+  <div id="app" class="app-root">
+    <div class="boot-screen" role="status" aria-live="polite">
+      <div class="boot-card">
+        <div class="boot-logo" aria-hidden="true">
+          <svg viewBox="0 0 200 220" aria-hidden="true"><use href="#mascot"></use></svg>
         </div>
-
-        <input type="text" id="habitName" placeholder="Enter habit name">
-
-        <div class="color-picker">
-          <input type="color" id="habitColor">
-          <div id="colorCircle"></div>
+        <div>
+          <b>DailyTrack</b><br>
+          <span>Warming the flame…</span>
         </div>
-
-        
-
+        <div class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
-
-      <!-- ROW 2 -->
-      <div class="controls-bottom">
-        <button id="addBtn">Add</button>
-        <button onclick="downloadCSV()">Export</button>
-        <button onclick="toggleTheme()" id="themeBtn">🌙</button>
-      </div>
-
     </div>
-
-    <div id="tracker"></div>
-    <div id="emptyState"></div>
-
-    <div id="habitList" class="habit-row"></div>
-
   </div>
-
-
-  <!-- 🔥 HABIT DETAIL VIEW -->
-  <div id="detailView" style="display:none; padding:15px;">
-
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <button onclick="goBack()">← Back</button>
-      <button onclick="toggleTheme()" id="themeBtnDetail">🌙</button>
+  <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <noscript>
+    <div style="padding:32px;text-align:center;font-family:sans-serif">
+      <h1>DailyTrack needs JavaScript</h1>
+      <p>DailyTrack stores everything locally in your browser. Please enable JavaScript to use it.</p>
     </div>
-
-    <h2 id="detailTitle"></h2>
-
-    <div id="detailDays"></div>
-
-  </div>
-
-  <div id="noteTooltip"></div>
-
-
-
-
-
-
-  <script src="script.js"></script>
-  <script src="habitDetail.js"></script>
-  
+  </noscript>
+  <script type="module" src="./js/main.js"></script>
 </body>
-
 </html>

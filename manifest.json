@@ -1,20 +1,66 @@
 {
-  "name": "Daily Track",
+  "id": "./",
+  "name": "DailyTrack: Small habits, daily glow",
   "short_name": "DailyTrack",
-  "start_url": "/DailyTrack/index.html",
+  "description": "A local-first habit tracker with daily streaks, notes and insights. No account, no cloud, works offline.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#fe7f20",
-  "theme_color": "#111111",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#FBF6EE",
+  "theme_color": "#FBF6EE",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["productivity", "lifestyle", "health"],
   "icons": [
     {
       "src": "icons/192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icons/512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "shortcuts": [
+    {
+      "name": "Today",
+      "short_name": "Today",
+      "description": "Open today's check-in",
+      "url": "./#/today",
+      "icons": [{ "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "New habit",
+      "short_name": "New habit",
+      "description": "Create a new habit",
+      "url": "./?new=habit",
+      "icons": [{ "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Insights",
+      "short_name": "Insights",
+      "description": "See your weekly review and heatmap",
+      "url": "./#/insights",
+      "icons": [{ "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Journal",
+      "short_name": "Journal",
+      "description": "Open your reflections",
+      "url": "./#/journal",
+      "icons": [{ "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "prefer_related_applications": false
 }
