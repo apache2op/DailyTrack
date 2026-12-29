@@ -178,8 +178,6 @@ dialog.modal::backdrop { background: var(--backdrop); animation: fadeIn .2s ease
 .scale-btn:hover { border-color: var(--border-strong); background: var(--surface-2); }
 .scale-btn.is-active { background: var(--ember); border-color: var(--ember-deep); color: var(--accent-ink); }
 .scale-legend { display: flex; justify-content: space-between; margin-top: 5px; font-size: 10.5px; color: var(--muted); padding: 0 2px; }
-.note-privacy-hint { display: flex; align-items: flex-start; gap: 6px; font-size: 11px; line-height: 1.45; color: var(--muted); margin: 13px 0 3px; }
-.note-privacy-hint .ic { width: 13px; height: 13px; margin-top: 1px; flex: none; }
 .note-save-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); line-height: 1.3; }
 .note-save-status .ic { width: 13px; height: 13px; }
 
@@ -471,7 +469,6 @@ dialog.modal::backdrop { background: var(--backdrop); }
 .scale-btn:hover { border-color: var(--accent-on-bg); background: var(--sub-alt-color); color: var(--text-color); }
 .scale-btn.is-active { background: var(--main-color); border-color: var(--main-color); color: var(--accent-ink); }
 .scale-legend { font-size: 9.5px; color: var(--sub-color); }
-.note-privacy-hint { font-size: 10px; color: var(--sub-color); line-height: 1.55; }
 .note-save-status { font-size: 10px; color: var(--sub-color); }
 
 /* Onboarding */

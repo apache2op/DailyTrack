@@ -49,7 +49,6 @@ export function openDailyNote(date = todayISO()) {
           <div id="dn-energy">${scaleButtons('energy', 'Energy', ENERGY_LABELS, draft.energy)}</div>
         </div>
       </div>
-      <p class="note-privacy-hint">${icon('lock')} Autosaves on this device. No account, no cloud, no audience, just you.</p>
     </div>
     <div class="modal-foot">
       <span class="note-save-status" id="dn-status" role="status">${existing ? 'Saved on this device' : 'Autosaves as you type'}</span>
