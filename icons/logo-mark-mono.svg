@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="DailyTrack candle">
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M105 15c15 21 33 35 29 63-3 21-18 33-34 33-19 0-33-13-33-33 0-17 10-27 17-45 3 12 8 18 12 22-1-15 2-28 9-40z" stroke-width="7"/>
+    <path d="M101 62c8 12 15 19 12 31-2 9-12 11-19 5-7-6-2-17 2-23 2 5 4 6 6 1-1-6-1-10-1-14z" stroke-width="4.5"/>
+    <path d="M51 106c0-7 6-11 15-10 10 2 20-1 31-2 13-1 25 2 36 1 9-1 17 3 17 11l1 73c0 21-21 31-51 31s-49-10-49-31z" stroke-width="7"/>
+    <path d="M51 108c15 9 31 6 45 2 15 4 33 10 53 0" stroke-width="6"/>
+    <path d="M74 112c1 14 9 15 11 3" stroke-width="6"/>
+  </g>
+  <ellipse cx="84" cy="156" rx="6.4" ry="8.4" fill="#000"/>
+  <ellipse cx="117" cy="156" rx="6.4" ry="8.4" fill="#000"/>
+</svg>

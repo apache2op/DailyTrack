@@ -175,7 +175,10 @@ export function renderSettings({ store }) {
   const about = `<section class="card settings-card settings-about">
     <div class="about-art">${mascotSvg()}</div>
     <div class="about-copy">
-      <div class="mini-label">DailyTrack v${esc(APP_VERSION)}</div>
+      <div class="about-brandline">
+        <span class="brandmark brandmark--glass about-brandmark"><span class="brandmark-mascot">${mascotSvg()}</span></span>
+        <span class="mini-label">DailyTrack v${esc(APP_VERSION)}</span>
+      </div>
       <h2>Small habits, daily glow.</h2>
       <p>A local-first habit tracker that works offline on your computer and phone. No account, no ads and no tracking.</p>
       <div class="about-tags">

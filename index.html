@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>DailyTrack: Small habits, daily glow</title>
   <meta name="description" content="DailyTrack is a local-first habit tracker. Track daily habits, keep fair streaks, write reflections and see patterns. Your data stays in this browser and the app works offline. No account needed.">
-  <meta name="theme-color" content="#FBF6EE">
+  <meta name="theme-color" content="#F8F3EB">
   <meta name="color-scheme" content="light dark">
   <meta name="application-name" content="DailyTrack">
   <meta name="mobile-web-app-capable" content="yes">
@@ -13,11 +13,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="DailyTrack">
   <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/logo-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/32.png">
   <link rel="icon" type="image/png" sizes="18x18" href="./icons/18.png">
+  <link rel="mask-icon" href="./icons/logo-mark-mono.svg" color="#B85520">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/180.png">
-  <link rel="preload" href="./assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     // Set the theme before first paint to avoid a flash of the wrong palette.
     (function () {
@@ -28,7 +30,7 @@
         root.dataset.theme = dark ? 'dark' : 'light';
         root.style.colorScheme = dark ? 'dark' : 'light';
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#171310' : '#FBF6EE');
+        if (meta) meta.setAttribute('content', dark ? '#141210' : '#F8F3EB');
       } catch (e) { /* private mode / storage blocked */ }
     })();
   </script>

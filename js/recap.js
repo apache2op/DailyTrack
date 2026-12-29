@@ -34,7 +34,7 @@ function roundRect(ctx, x, y, w, h, r) {
 }
 
 function fitText(ctx, text, x, y, maxWidth, {
-  font = '600 40px "Instrument Sans", sans-serif', color = '#231E1A', align = 'left', minSize = 24,
+  font = '600 40px "Manrope", sans-serif', color = '#231E1A', align = 'left', minSize = 24,
 } = {}) {
   let size = Number((/(\d+)px/.exec(font) || [])[1] || 40);
   ctx.textAlign = align;
@@ -124,6 +124,15 @@ function drawBrandmark(ctx, x, y, size) {
 }
 
 export async function generateRecapBlob() {
+  try {
+    await Promise.all([
+      document.fonts.load('560 40px Newsreader'),
+      document.fonts.load('500 20px Manrope'),
+    ]);
+    await document.fonts.ready;
+  } catch {
+    // Canvas falls back to system fonts when the font API is unavailable.
+  }
   const today = todayISO();
   const weekStartDay = store.state.settings.weekStart ?? 1;
   const settings = store.state.settings;
@@ -162,11 +171,11 @@ export async function generateRecapBlob() {
   // Header
   drawBrandmark(ctx, M, 62, 58);
   ctx.fillStyle = '#231E1A';
-  ctx.font = '700 42px "Bricolage Grotesque", sans-serif';
+  ctx.font = '700 42px "Newsreader", sans-serif';
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
   ctx.fillText('DailyTrack', M + 76, 92);
-  ctx.font = '700 20px "Instrument Sans", sans-serif';
+  ctx.font = '700 20px "Manrope", sans-serif';
   ctx.fillStyle = '#8A7562';
   ctx.textAlign = 'right';
   const weekLabel = `Weekly recap · ${formatWeekRange(today, weekStartDay)}`;
@@ -175,10 +184,10 @@ export async function generateRecapBlob() {
   // Headline
   ctx.textAlign = 'left';
   ctx.fillStyle = '#231E1A';
-  ctx.font = '700 68px "Bricolage Grotesque", sans-serif';
+  ctx.font = '700 68px "Newsreader", sans-serif';
   ctx.fillText('This week, in habits.', M, 202);
   const namePart = settings.name ? `${settings.name}'s week in review` : 'Week in review';
-  ctx.font = '500 26px "Instrument Sans", sans-serif';
+  ctx.font = '500 26px "Manrope", sans-serif';
   ctx.fillStyle = '#7A6756';
   ctx.fillText(`${namePart} · ${formatDateMedium(weekStart)} – ${formatDateMedium(today)}`, M + 2, 256);
 
@@ -213,7 +222,7 @@ export async function generateRecapBlob() {
   // tier chip
   const rawFlameName = flame?.name || '';
   const chipText = tier === 'off' ? 'Flame is out' : (rawFlameName.toLowerCase().includes('flame') ? rawFlameName : `${rawFlameName} flame`);
-  ctx.font = '700 20px "Instrument Sans", sans-serif';
+  ctx.font = '700 20px "Manrope", sans-serif';
   const chipW = ctx.measureText(chipText).width + 42;
   ctx.fillStyle = tier === 'off' ? 'rgba(255,255,255,.1)' : 'rgba(35,30,26,.1)';
   roundRect(ctx, heroX + 36, heroY + 34, chipW, 40, 20);
@@ -226,28 +235,28 @@ export async function generateRecapBlob() {
   // streak number
   const current = best?.streaks?.current ?? 0;
   const unit = best?.streaks?.unit || 'day';
-  ctx.font = '700 170px "Bricolage Grotesque", sans-serif';
+  ctx.font = '700 170px "Newsreader", sans-serif';
   ctx.fillStyle = style.fg;
   ctx.textBaseline = 'alphabetic';
   ctx.fillText(String(current), heroX + 34, heroY + 240);
   const numW = ctx.measureText(String(current)).width;
-  ctx.font = '600 38px "Bricolage Grotesque", sans-serif';
+  ctx.font = '600 38px "Newsreader", sans-serif';
   ctx.fillText(`${unit}${current === 1 ? '' : 's'}`, heroX + 52 + numW, heroY + 214);
-  ctx.font = '600 23px "Instrument Sans", sans-serif';
+  ctx.font = '600 23px "Manrope", sans-serif';
   ctx.fillStyle = style.sub;
   ctx.fillText(`Best streak · ${best?.streaks?.best ?? 0} ${unit}${(best?.streaks?.best ?? 0) === 1 ? '' : 's'}`, heroX + 54 + numW, heroY + 246);
 
   // habit name / encouragement
   const heroHabit = best ? best.habit.name : 'Add a habit to light your flame';
   fitText(ctx, heroHabit, heroX + 40, heroY + 330, heroW - 360, {
-    font: '600 38px "Bricolage Grotesque", sans-serif', color: style.fg, minSize: 26,
+    font: '600 38px "Newsreader", sans-serif', color: style.fg, minSize: 26,
   });
-  ctx.font = '500 22px "Instrument Sans", sans-serif';
+  ctx.font = '500 22px "Manrope", sans-serif';
   ctx.fillStyle = style.sub;
   const heroLine = tier === 'off'
     ? 'A missed day puts it out, one check-in relights it.'
     : (flame?.description || 'Small steps, steady glow.');
-  fitText(ctx, heroLine, heroX + 40, heroY + 372, heroW - 360, { font: '500 22px "Instrument Sans", sans-serif', color: style.sub, minSize: 17 });
+  fitText(ctx, heroLine, heroX + 40, heroY + 372, heroW - 360, { font: '500 22px "Manrope", sans-serif', color: style.sub, minSize: 17 });
 
   // flame art on right
   drawFlame(ctx, heroX + heroW - 168, heroY + 70, 1.02, style, tier !== 'off');
@@ -277,15 +286,15 @@ export async function generateRecapBlob() {
     roundRect(ctx, x, tileY, tileW, tileH, 30);
     ctx.stroke();
     ctx.fillStyle = '#93806D';
-    ctx.font = '700 18px "Instrument Sans", sans-serif';
+    ctx.font = '700 18px "Manrope", sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     ctx.fillText(tile.label, x + 26, tileY + 48);
     ctx.fillStyle = '#231E1A';
-    ctx.font = '700 70px "Bricolage Grotesque", sans-serif';
+    ctx.font = '700 70px "Newsreader", sans-serif';
     ctx.fillText(tile.value, x + 24, tileY + 126);
     ctx.fillStyle = '#8A7765';
-    ctx.font = '500 19px "Instrument Sans", sans-serif';
+    ctx.font = '500 19px "Manrope", sans-serif';
     ctx.fillText(tile.sub, x + 26, tileY + 158);
   });
 
@@ -311,36 +320,36 @@ export async function generateRecapBlob() {
     roundRect(ctx, M + 28, stripY + 38, 98, 98, 28);
     ctx.fill();
     ctx.fillStyle = '#FFFDF8';
-    ctx.font = '700 50px "Bricolage Grotesque", sans-serif';
+    ctx.font = '700 50px "Newsreader", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(String(best.habit.name || 'H').trim().charAt(0).toUpperCase(), M + 77, stripY + 90);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#93806D';
-    ctx.font = '700 18px "Instrument Sans", sans-serif';
+    ctx.font = '700 18px "Manrope", sans-serif';
     ctx.fillText('TOP HABIT THIS WEEK', M + 152, stripY + 58);
-    fitText(ctx, best.habit.name, M + 150, stripY + 106, heroW - 380, { font: '700 42px "Bricolage Grotesque", sans-serif', color: '#231E1A', minSize: 28 });
+    fitText(ctx, best.habit.name, M + 150, stripY + 106, heroW - 380, { font: '700 42px "Newsreader", sans-serif', color: '#231E1A', minSize: 28 });
     ctx.fillStyle = '#7A6756';
-    ctx.font = '500 22px "Instrument Sans", sans-serif';
+    ctx.font = '500 22px "Manrope", sans-serif';
     const streakBit = best.streaks.current > 0 ? ` · ${best.streaks.current} ${unit} streak` : ' · flame is resting';
-    fitText(ctx, `${review.topHabit ? `${review.topHabit.count} check-in${review.topHabit.count === 1 ? '' : 's'} this week` : 'A new beginning this week'}${streakBit}`, M + 152, stripY + 140, heroW - 180, { font: '500 22px "Instrument Sans", sans-serif', color: '#7A6756', minSize: 17 });
+    fitText(ctx, `${review.topHabit ? `${review.topHabit.count} check-in${review.topHabit.count === 1 ? '' : 's'} this week` : 'A new beginning this week'}${streakBit}`, M + 152, stripY + 140, heroW - 180, { font: '500 22px "Manrope", sans-serif', color: '#7A6756', minSize: 17 });
   } else {
     ctx.fillStyle = '#7A6756';
-    ctx.font = '600 34px "Bricolage Grotesque", sans-serif';
+    ctx.font = '600 34px "Newsreader", sans-serif';
     ctx.fillText('Add a habit to light your first flame.', M + 40, stripY + 102);
   }
 
   // Footer
   ctx.fillStyle = '#231E1A';
-  ctx.font = '600 32px "Bricolage Grotesque", sans-serif';
+  ctx.font = '600 32px "Newsreader", sans-serif';
   ctx.fillText('Rest days never break your flame.', M, 1246);
   ctx.fillStyle = '#7A6756';
-  ctx.font = '500 24px "Instrument Sans", sans-serif';
-  ctx.fillText('Keep showing up, gently.', M, 1286);
+  ctx.font = '500 24px "Manrope", sans-serif';
+  ctx.fillText('Keep showing up.', M, 1286);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#9A8775';
-  ctx.font = '600 20px "Instrument Sans", sans-serif';
+  ctx.font = '600 20px "Manrope", sans-serif';
   ctx.fillText('Small habits, daily glow. · Saved locally on my device', W - M, 1286);
   ctx.textAlign = 'left';
 

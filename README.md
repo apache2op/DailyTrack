@@ -66,8 +66,9 @@ How streaks are counted:
 
 ### Onboarding, themes and accessibility
 - Skippable three-step onboarding: name, starter-habit templates, and theme, week start and optional browser nudges.
-- A candle mascot drawn from the original DailyTrack logo: eyes, body and the burning flame on top, no mouth.
-- Light, Dark and System themes that respect the device, persist locally, and avoid a flash of the wrong theme.
+- The original candle logo in a classic tile, a standalone mark and a monochrome line mark, reused across the app shell, onboarding, settings and favicon.
+- Light, Dark and System themes that respect the device, persist locally, and avoid a flash of the wrong theme. Each mode has its own accent: deep copper on warm paper in light, soft apricot on charcoal in dark.
+- A restrained glass treatment on the two floating navigation layers: the desktop sidebar and the mobile dock.
 - Semantic buttons, ARIA labels, focus restoration, keyboard shortcuts, reduced-motion support, safe-area padding, 16px mobile inputs and 44px touch controls.
 - The app is usable on 320px-wide phones, tablets and large desktops.
 
@@ -140,8 +141,8 @@ DailyTrack/
 ├── index.html                  app shell, pre-paint theme, PWA meta
 ├── manifest.json               PWA manifest + shortcuts + maskable icon
 ├── sw.js                       service worker (precache + offline + notifications)
-├── icons/                      original icons + generated maskable-512.png
-├── assets/fonts/               self-hosted Bricolage Grotesque + Instrument Sans (OFL)
+├── icons/                      original icons, maskable-512.png and logo SVG variations
+├── assets/fonts/               self-hosted Newsreader + Manrope (OFL)
 ├── css/
 │   ├── base.css                design tokens, themes, buttons, shell, nav
 │   ├── views.css               Today, Tracker, Habit detail, week strip, heatmap
@@ -179,5 +180,6 @@ DailyTrack/
 
 - Code and design: DailyTrack contributors. MIT License. See [LICENSE](LICENSE).
 - Original candle logo and icon set: DailyTrack project. The mascot illustration follows the original logo: eyes, body and burning flame only.
-- Bricolage Grotesque and Instrument Sans are self-hosted under the SIL Open Font License; license texts are in `assets/fonts/`.
+- Newsreader (display) and Manrope (UI) are self-hosted under the SIL Open Font License; license texts are in `assets/fonts/`.
+- Logo variations: `icons/logo-tile.svg` (classic tile), `icons/logo-mark.svg` (standalone mark) and `icons/logo-mark-mono.svg` (monochrome mark).
 - Built with vanilla ES modules, IndexedDB, a hand-written service worker, and zero runtime dependencies.

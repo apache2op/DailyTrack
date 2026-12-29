@@ -10,6 +10,10 @@ export function mascotSvg(className = '') {
   return `<svg class="mascot ${className}" viewBox="0 0 200 220" aria-hidden="true" focusable="false"><use href="#mascot"></use></svg>`;
 }
 
+export function mascotMonoSvg(className = '') {
+  return `<svg class="mascot mascot--mono ${className}" viewBox="0 0 200 220" aria-hidden="true" focusable="false"><use href="#mascotMono"></use></svg>`;
+}
+
 export function flameSvg(flameOrTier, { size = 'md', className = '', label = '' } = {}) {
   const tier = typeof flameOrTier === 'string' ? flameOrTier : (flameOrTier?.tier || 'off');
   const lit = tier !== 'off';

@@ -10,8 +10,9 @@ import { isPausedOn, scheduleLabel } from './schedule.js';
 import { ICON_SPRITE } from './icons.js';
 import { applyTheme, watchSystemTheme } from './theme.js';
 import {
-  icon, mascotSvg, showToast, closeModal, isModalOpen, flameLabel,
+  icon, mascotSvg, mascotMonoSvg, showToast, closeModal, isModalOpen, flameLabel,
 } from './ui.js';
+import { APP_VERSION } from './templates.js';
 import { renderToday } from './views/today.js';
 import { renderTracker } from './views/tracker.js';
 import { renderInsights } from './views/insights.js';
@@ -298,7 +299,7 @@ function renderApp({ scrollTop = false } = {}) {
   }
   ui.now = new Date();
   const viewHtml = renderRoute(currentRoute);
-  app.innerHTML = `${sidebarHtml(currentRoute)}<div class="app-main">${mobileTopbarHtml(currentRoute)}<main id="view-root" class="view-root">${viewHtml}</main><footer class="app-footer"><span>DailyTrack v3</span><span>Stored in this browser</span><span>Works offline</span></footer></div>${dockHtml(currentRoute)}`;
+  app.innerHTML = `${sidebarHtml(currentRoute)}<div class="app-main">${mobileTopbarHtml(currentRoute)}<main id="view-root" class="view-root">${viewHtml}</main><footer class="app-footer"><span class="footer-brand"><span class="footer-mark">${mascotMonoSvg()}</span>DailyTrack v${esc(APP_VERSION)}</span><span>Stored in this browser</span><span>Works offline</span></footer></div>${dockHtml(currentRoute)}`;
   document.title = `${pageTitle(currentRoute)} · DailyTrack`;
   lastRenderedKey = currentRoute.key;
   if (focusSelector) {

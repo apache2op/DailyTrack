@@ -1,5 +1,5 @@
 /* DailyTrack v3 service worker, app shell + offline support. */
-const VERSION = 'dailytrack-v3.0.0';
+const VERSION = 'dailytrack-v3.1.0';
 
 const APP_SHELL = [
   './',
@@ -9,10 +9,13 @@ const APP_SHELL = [
   './css/views.css',
   './css/more-views.css',
   './css/dialogs.css',
-  './assets/fonts/bricolage.woff2',
-  './assets/fonts/instrument.woff2',
-  './assets/fonts/OFL-BricolageGrotesque.txt',
-  './assets/fonts/OFL-InstrumentSans.txt',
+  './assets/fonts/manrope.woff2',
+  './assets/fonts/newsreader.woff2',
+  './assets/fonts/OFL-Manrope.txt',
+  './assets/fonts/OFL-Newsreader.txt',
+  './icons/logo-tile.svg',
+  './icons/logo-mark.svg',
+  './icons/logo-mark-mono.svg',
   './icons/18.png',
   './icons/32.png',
   './icons/180.png',

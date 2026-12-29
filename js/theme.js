@@ -1,7 +1,7 @@
 // Theme resolution and application. CSS variables live in css/base.css.
 export const THEME_COLORS = {
-  light: '#FBF6EE',
-  dark: '#171310',
+  light: '#F8F3EB',
+  dark: '#141210',
 };
 
 export function systemPrefersDark() {

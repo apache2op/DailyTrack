@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="DailyTrack candle">
+  <defs>
+    <linearGradient id="markFlame" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF09A"/>
+      <stop offset="38%" stop-color="#FFC64D"/>
+      <stop offset="76%" stop-color="#FF8B25"/>
+      <stop offset="100%" stop-color="#F46A12"/>
+    </linearGradient>
+    <linearGradient id="markBody" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFFCF4"/>
+      <stop offset="62%" stop-color="#FFF6E6"/>
+      <stop offset="100%" stop-color="#F3D8B7"/>
+    </linearGradient>
+  </defs>
+  <path d="M102 102c0-9 3-15 7-21" fill="none" stroke="#2A211B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M105 15c15 21 33 35 29 63-3 21-18 33-34 33-19 0-33-13-33-33 0-17 10-27 17-45 3 12 8 18 12 22-1-15 2-28 9-40z" fill="url(#markFlame)" stroke="#2A211B" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M101 62c8 12 15 19 12 31-2 9-12 11-19 5-7-6-2-17 2-23 2 5 4 6 6 1-1-6-1-10-1-14z" fill="#FFEE9C"/>
+  <path d="M51 106c0-7 6-11 15-10 10 2 20-1 31-2 13-1 25 2 36 1 9-1 17 3 17 11l1 73c0 21-21 31-51 31s-49-10-49-31z" fill="url(#markBody)" stroke="#2A211B" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M51 108c15 9 31 6 45 2 15 4 33 10 53 0" fill="none" stroke="#2A211B" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M74 112c1 14 9 15 11 3" fill="#FFF8EA" stroke="#2A211B" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="84" cy="156" rx="6.4" ry="8.4" fill="#2A211B"/>
+  <ellipse cx="117" cy="156" rx="6.4" ry="8.4" fill="#2A211B"/>
+  <circle cx="86.3" cy="152.8" r="2.1" fill="#fff"/>
+  <circle cx="119.3" cy="152.8" r="2.1" fill="#fff"/>
+</svg>
