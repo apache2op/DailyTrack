@@ -24,7 +24,7 @@ import { openDailyNote } from './dialogs/dailyNote.js';
 import { openOnboarding } from './dialogs/onboarding.js';
 import { openCommandPalette } from './dialogs/command.js';
 import { openConfirm } from './dialogs/confirm.js';
-import { openThemePicker } from './dialogs/themePicker.js';
+import { openThemePicker, openThemePalette } from './dialogs/themePicker.js';
 import { themeDisplayName } from './themes.js';
 import { downloadJSONBackup, downloadCSVExport } from './downloads.js';
 import { downloadRecapCard } from './recap.js';
@@ -262,7 +262,7 @@ function footerHtml() {
       <a class="footer-item" href="#/settings">${icon('database')} your data</a>
     </div>
     <div class="footer-right">
-      <button class="footer-theme-btn" type="button" data-action="open-theme-picker" aria-label="Change theme, current: ${esc(themeLabel)}" title="Change theme (T)">${icon('palette')}<span>${esc(themeLabel)}</span></button>
+      <button class="footer-theme-btn" type="button" data-action="open-theme-palette" aria-label="Change theme, current: ${esc(themeLabel)}" title="Change theme (T)">${icon('palette')}<span>${esc(themeLabel)}</span></button>
       <span class="footer-version">${icon('tag')}<span>v${esc(APP_VERSION)}</span></span>
     </div>
   </footer>`;
@@ -604,6 +604,7 @@ const ACTIONS = {
     renderApp();
   },
   'open-theme-picker': () => openThemePicker(),
+  'open-theme-palette': () => openThemePalette(),
   'toggle-notifications': async () => {
     const settings = store.state.settings;
     const on = settings.notificationsEnabled && notificationsSupported() && notificationPermission() === 'granted';
@@ -786,7 +787,7 @@ function onGlobalKeydown(event) {
     openCommandPalette();
   } else if (key === 't' || key === 'T') {
     event.preventDefault();
-    openThemePicker();
+    openThemePalette();
   } else if (['1', '2', '3', '4', '5'].includes(key)) {
     const page = ['today', 'tracker', 'insights', 'journal', 'settings'][Number(key) - 1];
     event.preventDefault();

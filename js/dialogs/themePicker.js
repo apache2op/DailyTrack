@@ -5,7 +5,7 @@ import {
   THEME_MAP, THEME_COLOR_KEYS, themeDisplayName,
 } from '../themes.js';
 import {
-  SORTED_THEMES, resolveTheme, previewThemeColors, applyTheme, normalizeCustomTheme, normalizeThemeName, ensureContrast,
+  SORTED_THEMES, resolveTheme, previewThemeColors, previewThemeName, applyTheme, normalizeCustomTheme, normalizeThemeName, ensureContrast,
 } from '../theme.js';
 import { esc } from '../util.js';
 
@@ -201,6 +201,7 @@ export function openThemePicker() {
         const scroll = dialog.querySelector('.theme-picker-scroll');
         const scrollTop = scroll?.scrollTop || 0;
         const grid = dialog.querySelector('.theme-picker-scroll');
+        if (tab === 'presets') applyTheme(settings(), { cache: false });
         if (grid) grid.innerHTML = gridHtml();
         bindGrid();
         if (grid) grid.scrollTop = scrollTop;
@@ -251,6 +252,12 @@ export function openThemePicker() {
   function bindGrid() {
     if (!dialog) return;
     dialog.querySelectorAll('[data-theme-pick]').forEach((btn) => {
+      const preview = () => {
+        if (tab !== 'presets' || !btn.dataset.themePick) return;
+        previewThemeName(btn.dataset.themePick);
+      };
+      btn.addEventListener('pointerenter', preview);
+      btn.addEventListener('focus', preview);
       btn.addEventListener('click', async () => {
         const name = btn.dataset.themePick;
         if (!name) return;
@@ -306,10 +313,224 @@ export function openThemePicker() {
       bindCloseButtons(api);
       draft = currentCustomDraft();
       refresh();
+      dialog.querySelector('.theme-picker-scroll')?.addEventListener('pointerleave', () => {
+        if (tab === 'presets') applyTheme(settings(), { cache: false });
+        else previewThemeColors(draft || currentCustomDraft());
+      });
       window.setTimeout(() => dialog?.querySelector('#theme-search')?.focus(), 40);
     },
     onClose() {
       if (!saved) applyTheme(settings(), { cache: true });
+    },
+  });
+}
+
+function paletteSwatchHtml(theme) {
+  return `<span class="tp-swatch" aria-hidden="true"><i style="background:${esc(theme.bg)}"></i><i style="background:${esc(theme.main)}"></i><i style="background:${esc(theme.sub)}"></i><i style="background:${esc(theme.text)}"></i></span>`;
+}
+
+// Compact Monkeytype-style theme window: search, favorites, hover preview.
+export function openThemePalette() {
+  const themes = [...THEME_MAP.values()].sort((a, b) => themeDisplayName(a.name).localeCompare(themeDisplayName(b.name)));
+  let api = null;
+  let dialog = null;
+  let listEl = null;
+  let inputEl = null;
+  let emptyEl = null;
+  let focusedIndex = -1;
+  let previewName = null;
+  let hovering = false;
+
+  const settings = () => store.state.settings;
+  const initial = resolveTheme(settings());
+  const activeName = initial.name === 'custom' ? null : initial.name;
+  const favSet = new Set(settings().favThemes || []);
+
+  const rowsHtml = themes.map((theme, index) => {
+    const label = themeDisplayName(theme.name);
+    const active = activeName === theme.name;
+    const fav = favSet.has(theme.name);
+    return `<div class="tp-row${active ? ' is-active' : ''}" id="tp-opt-${index}" data-theme-row="${esc(theme.name)}" role="option" aria-selected="${active}">
+      <button type="button" class="tp-pick" data-theme-choose="${esc(theme.name)}" tabindex="-1" aria-label="Apply ${esc(label)} theme"${active ? ' aria-current="true"' : ''}>
+        <span class="tp-check" aria-hidden="true">${active ? icon('check') : ''}</span>
+        <span class="tp-name">${esc(label)}</span>
+        ${paletteSwatchHtml(theme)}
+      </button>
+      <button type="button" class="tp-star${fav ? ' is-fav' : ''}" data-theme-palette-fav="${esc(theme.name)}" tabindex="-1" aria-label="${fav ? 'Remove' : 'Add'} ${esc(label)} ${fav ? 'from' : 'to'} favorites" aria-pressed="${fav}">${icon('star')}</button>
+    </div>`;
+  }).join('');
+
+  function visibleRows() {
+    return listEl ? [...listEl.querySelectorAll('.tp-row')].filter((row) => !row.hidden) : [];
+  }
+
+  function rowName(row) {
+    return row?.dataset.themeRow || '';
+  }
+
+  function markFocused() {
+    if (!listEl) return;
+    listEl.querySelectorAll('.tp-row.is-focused').forEach((row) => row.classList.remove('is-focused'));
+    const row = visibleRows()[focusedIndex];
+    if (row) {
+      row.classList.add('is-focused');
+      inputEl?.setAttribute('aria-activedescendant', row.id);
+    } else {
+      inputEl?.removeAttribute('aria-activedescendant');
+    }
+  }
+
+  function previewRow(name) {
+    if (!name || previewName === name) return;
+    previewName = name;
+    previewThemeName(name);
+  }
+
+  function restoreActive() {
+    previewName = null;
+    applyTheme(settings(), { cache: false });
+  }
+
+  function applyFilter({ resetPreview = true } = {}) {
+    const q = (inputEl?.value || '').trim().toLowerCase();
+    listEl?.querySelectorAll('.tp-row').forEach((row) => {
+      const name = rowName(row);
+      const label = themeDisplayName(name);
+      row.hidden = !!q && !label.includes(q) && !name.includes(q);
+    });
+    const vis = visibleRows();
+    if (emptyEl) emptyEl.hidden = vis.length > 0;
+    if (!vis.length) {
+      focusedIndex = -1;
+    } else if (!q) {
+      const activeIdx = vis.findIndex((row) => row.classList.contains('is-active'));
+      focusedIndex = activeIdx >= 0 ? activeIdx : 0;
+    } else {
+      focusedIndex = 0;
+    }
+    if (resetPreview) {
+      hovering = false;
+      restoreActive();
+    }
+    markFocused();
+  }
+
+  function setFocus(index, { preview = true } = {}) {
+    const vis = visibleRows();
+    if (!vis.length) {
+      focusedIndex = -1;
+      markFocused();
+      return;
+    }
+    focusedIndex = ((index % vis.length) + vis.length) % vis.length;
+    markFocused();
+    const row = vis[focusedIndex];
+    if (preview) previewRow(rowName(row));
+    row.scrollIntoView({ block: 'nearest' });
+  }
+
+  async function toggleFav(name) {
+    const current = new Set(settings().favThemes || []);
+    if (current.has(name)) current.delete(name);
+    else current.add(name);
+    await store.updateSettings({ favThemes: [...current] });
+    const fav = current.has(name);
+    const star = dialog?.querySelector(`[data-theme-palette-fav="${CSS.escape(name)}"]`);
+    if (star) {
+      star.classList.toggle('is-fav', fav);
+      star.setAttribute('aria-pressed', String(fav));
+      const label = themeDisplayName(name);
+      star.setAttribute('aria-label', `${fav ? 'Remove' : 'Add'} ${label} ${fav ? 'from' : 'to'} favorites`);
+    }
+    if (previewName) previewThemeName(previewName);
+  }
+
+  async function choose(name) {
+    if (!name) return;
+    const s = settings();
+    if (s.autoSwitchTheme) {
+      const dark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+      await store.updateSettings(dark ? { themeDark: name, customTheme: null } : { themeLight: name, customTheme: null });
+    } else {
+      await store.updateSettings({ theme: name, customTheme: null });
+    }
+    api?.close('selected');
+  }
+
+  return openModal({
+    className: 'modal-theme-palette',
+    html: `<div class="theme-palette-card" role="document">
+      <div class="tp-search">
+        ${icon('search')}
+        <input id="tp-search" type="search" placeholder="Theme..." aria-label="Search themes" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="tp-list" aria-autocomplete="list">
+      </div>
+      <div class="tp-list" id="tp-list" role="listbox" aria-label="Themes">${rowsHtml}<p class="tp-empty" hidden>No themes match your search.</p></div>
+      <div class="tp-foot">
+        <span><kbd>esc</kbd> close</span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> preview</span>
+        <span><kbd>enter</kbd> apply</span>
+        <span class="tp-foot-note">hover a theme to preview</span>
+      </div>
+    </div>`,
+    onMount(mounted) {
+      api = mounted;
+      dialog = mounted.dialog;
+      listEl = dialog.querySelector('#tp-list');
+      inputEl = dialog.querySelector('#tp-search');
+      emptyEl = dialog.querySelector('.tp-empty');
+      const allRows = [...listEl.querySelectorAll('.tp-row')];
+      focusedIndex = activeName ? allRows.findIndex((row) => rowName(row) === activeName) : -1;
+      markFocused();
+      if (focusedIndex >= 0) {
+        window.setTimeout(() => visibleRows()[focusedIndex]?.scrollIntoView({ block: 'center' }), 20);
+      }
+      listEl.addEventListener('click', async (event) => {
+        const star = event.target.closest('[data-theme-palette-fav]');
+        if (star) {
+          event.preventDefault();
+          event.stopPropagation();
+          await toggleFav(star.dataset.themePaletteFav);
+          return;
+        }
+        const chooseBtn = event.target.closest('[data-theme-choose]');
+        if (!chooseBtn) return;
+        await choose(chooseBtn.dataset.themeChoose);
+      });
+      allRows.forEach((row) => {
+        row.addEventListener('pointerenter', () => {
+          if (row.hidden) return;
+          const vis = visibleRows();
+          const idx = vis.indexOf(row);
+          if (idx < 0) return;
+          hovering = true;
+          focusedIndex = idx;
+          markFocused();
+          previewRow(rowName(row));
+        });
+      });
+      listEl.addEventListener('pointerleave', () => {
+        if (!hovering) return;
+        hovering = false;
+        applyFilter({ resetPreview: true });
+      });
+      inputEl.addEventListener('input', () => applyFilter());
+      inputEl.addEventListener('keydown', async (event) => {
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          setFocus(focusedIndex < 0 ? 0 : focusedIndex + 1);
+        } else if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          setFocus(focusedIndex < 0 ? visibleRows().length - 1 : focusedIndex - 1);
+        } else if (event.key === 'Enter') {
+          event.preventDefault();
+          const row = visibleRows()[focusedIndex];
+          if (row) await choose(rowName(row));
+        }
+      });
+      window.setTimeout(() => inputEl?.focus(), 30);
+    },
+    onClose() {
+      applyTheme(store.state.settings, { cache: true });
     },
   });
 }

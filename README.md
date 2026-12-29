@@ -70,6 +70,7 @@ How streaks are counted:
 - Flat, high-contrast Monkeytype-style layout: sticky header with "dt" keycap logo, tiny "small habits" sub-label, icon navigation, bell notification toggle and profile name with badge; centered content; shortcut hints above the footer; footer links on the left with the theme toggle and version number on the right (the footer is hidden in the mobile and tablet layout).
 - Desktop content opens up to a 1536px-wide grid with 32px gutters, matching Monkeytype's wide content column instead of leaving large side margins on big screens.
 - 187 named themes adapted from Monkeytype (GPL-3.0): serika dark by default, plus search, favorites, random selection, auto light/dark switching and a live custom palette editor for ten color slots.
+- Clicking the footer theme button or pressing `T` opens a compact Monkeytype-style theme window with search, favorites, swatches, keyboard navigation and live hover previews; Settings > Change theme opens the full preset grid and custom palette editor.
 - Habit icon tiles, progress rings, check buttons, row accent lines, heatmaps and the streak flame all follow the active theme accent, so every part of the UI recolors together. The old per-habit color picker has been removed.
 - Animated `rgb` theme rotates the accent color (and theme-colored icons and flame) through green, cyan, violet, red and yellow every 5 seconds, with `prefers-reduced-motion` respected.
 - The browser tab favicon is regenerated as an inline SVG in the active theme's background and accent colors on every theme change, like Monkeytype's tab icon.
@@ -181,7 +182,7 @@ DailyTrack/
 | `N` | New habit |
 | `D` | Today's reflection |
 | `/` or `Ctrl/Cmd + K` | Command palette |
-| `T` | Theme picker |
+| `T` | Theme window |
 | `1` to `5` | Today, Tracker, Insights, Journal, Settings |
 | `Tab` / `Shift + Tab` | Move through controls; dialogs trap focus |
 | `Esc` | Close a dialog |

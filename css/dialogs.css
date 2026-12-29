@@ -677,3 +677,58 @@ dialog.modal::backdrop { background: var(--backdrop); }
   .ob-foot:has(.btn-ghost) [data-ob="skip"] { order: 5; flex-basis: 100%; justify-content: center; min-height: 36px; padding: 4px; }
   .ob-foot:has(.btn-ghost) .btn-primary { margin-left: auto; }
 }
+
+/* Compact Monkeytype-style theme window */
+dialog.modal.modal-theme-palette[open] { align-items: flex-start; justify-content: center; padding: 8vh 16px 16px; }
+.theme-palette-card {
+  width: min(720px, 100%); max-height: min(80dvh, 780px); display: flex; flex-direction: column;
+  overflow: hidden; background: var(--bg-color); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: var(--shadow-pop); animation: modalIn .18s ease both; color: var(--text-color);
+}
+.tp-search { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--sub-color); flex: none; }
+.tp-search > .ic { width: 17px; height: 17px; flex: none; }
+.tp-search input { flex: 1; min-width: 0; height: 42px; border: 0; background: transparent; outline: none; color: var(--text-color); font-family: var(--font-body); font-size: 14px; padding: 0; }
+.tp-search input::placeholder { color: var(--sub-color); }
+.tp-list { flex: 1; min-height: 0; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 1px; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.tp-row { display: flex; align-items: center; min-height: 35px; border-radius: 3px; color: var(--sub-color); flex: none; }
+.tp-row:hover, .tp-row.is-focused { background: var(--main-color); color: var(--accent-ink); }
+.tp-row[hidden] { display: none; }
+.tp-pick {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 35px;
+  padding: 0 4px 0 8px; border: 0; background: transparent; color: inherit;
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 500; text-align: left; cursor: pointer;
+}
+.tp-check { width: 16px; height: 16px; display: grid; place-items: center; flex: none; }
+.tp-check .ic { width: 13px; height: 13px; stroke-width: 2.4; }
+.tp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-swatch {
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px; width: 48px; height: 18px; padding: 0 4px;
+  border-radius: 999px; flex: none; background: color-mix(in srgb, var(--sub-alt-color) 82%, var(--bg-color));
+  border: 1px solid color-mix(in srgb, var(--sub-color) 35%, transparent);
+}
+.tp-row:hover .tp-swatch, .tp-row.is-focused .tp-swatch { background: color-mix(in srgb, var(--bg-color) 14%, transparent); border-color: color-mix(in srgb, var(--accent-ink) 35%, transparent); }
+.tp-swatch i { width: 7px; height: 7px; border-radius: 50%; display: block; flex: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.tp-star {
+  width: 34px; height: 35px; display: grid; place-items: center; flex: none; border: 0; background: transparent;
+  color: inherit; opacity: .55; cursor: pointer; padding: 0; border-radius: 3px;
+}
+.tp-star .ic { width: 13px; height: 13px; }
+.tp-row:hover .tp-star, .tp-row.is-focused .tp-star { opacity: .85; }
+.tp-star.is-fav { opacity: 1; }
+.tp-star.is-fav .ic { fill: currentColor; }
+.tp-star:hover { opacity: 1; }
+.tp-empty { padding: 24px 12px; text-align: center; font-size: 12px; color: var(--sub-color); }
+.tp-foot { display: flex; align-items: center; justify-content: center; gap: 8px 16px; flex-wrap: wrap; padding: 9px 14px 11px; border-top: 1px solid var(--border); font-size: 10px; color: var(--sub-color); flex: none; }
+.tp-foot span { display: inline-flex; align-items: center; gap: 4px; }
+.tp-foot kbd { min-width: 0; height: auto; padding: 1px 5px; font-size: 9.5px; }
+.tp-foot-note { color: var(--muted); }
+@media (max-width: 720px) {
+  dialog.modal.modal-theme-palette[open] { align-items: flex-end; padding: 0; }
+  .theme-palette-card { width: 100%; max-height: 86dvh; border-radius: 12px 12px 0 0; border-bottom: 0; }
+  .tp-search { padding: 10px 14px; }
+  .tp-search input { height: 44px; font-size: 15px; }
+  .tp-row, .tp-pick { min-height: 44px; }
+  .tp-star { width: 44px; height: 44px; }
+  .tp-list { padding: 6px 8px; }
+  .tp-foot { padding-bottom: calc(11px + env(safe-area-inset-bottom)); }
+}

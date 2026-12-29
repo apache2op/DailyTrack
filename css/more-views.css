@@ -496,3 +496,18 @@
 
 /* Journal accent-line spacing matched to Today */
 .journal-item--habit { padding-left: 16px; }
+
+/* About watermark on tablet and mobile */
+@media (max-width: 1320px) {
+  .about-copy { padding-right: 160px; }
+  .about-watermark { width: 200px; height: 200px; right: -8px; opacity: .1; }
+}
+@media (max-width: 980px) {
+  .about-copy { padding-right: 150px; }
+  .about-watermark { display: grid; width: 210px; height: 210px; right: -14px; top: 50%; bottom: auto; transform: translateY(-50%) rotate(-10deg); opacity: .1; }
+}
+@media (max-width: 720px) {
+  .settings-about { padding: 14px 16px; }
+  .about-copy { padding-right: 0; }
+  .about-watermark { display: grid; width: 156px; height: 156px; right: -22px; top: auto; bottom: -38px; transform: rotate(-10deg); opacity: .1; }
+}
