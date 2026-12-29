@@ -6,13 +6,20 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
-  "background_color": "#323437",
-  "theme_color": "#323437",
+  "background_color": "#111111",
+  "theme_color": "#111111",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["productivity", "lifestyle", "health"],
+  "categories": [
+    "productivity",
+    "lifestyle",
+    "health"
+  ],
   "launch_handler": {
     "client_mode": "navigate-existing"
   },
@@ -58,35 +65,65 @@
       "short_name": "Today",
       "description": "Open today's check-in",
       "url": "./#/today",
-      "icons": [{ "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icons/192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "New habit",
       "short_name": "New habit",
       "description": "Create a new habit",
       "url": "./?new=habit",
-      "icons": [{ "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icons/192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Themes",
       "short_name": "Themes",
       "description": "Open the theme settings",
       "url": "./?theme=1#/settings",
-      "icons": [{ "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icons/192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Insights",
       "short_name": "Insights",
       "description": "See your weekly review and heatmap",
       "url": "./#/insights",
-      "icons": [{ "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icons/192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Journal",
       "short_name": "Journal",
       "description": "Open your reflections",
       "url": "./#/journal",
-      "icons": [{ "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icons/192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ],
   "prefer_related_applications": false

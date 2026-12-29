@@ -103,7 +103,7 @@ export async function checkReminders(store, now = new Date()) {
     const ok = await showNotification(title, {
       body,
       icon: './icons/192.png',
-      badge: './icons/32.png',
+      badge: './icons/badge-96.png',
       tag: key,
       data: { url: './#/today' },
     });
