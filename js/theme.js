@@ -188,8 +188,6 @@ export function paintTheme(resolved, { cache = false } = {}) {
     favicon.setAttribute('href', themeFaviconHref(safe));
     favicon.setAttribute('type', 'image/svg+xml');
   }
-  const maskIcon = document.querySelector('link[rel="mask-icon"]');
-  if (maskIcon) maskIcon.setAttribute('color', safe.main);
   for (const key of THEME_COLOR_KEYS) {
     root.style.setProperty(CSS_VARS[key], safe[key]);
   }

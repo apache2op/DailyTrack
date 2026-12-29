@@ -23,6 +23,7 @@ const APP_SHELL = [
   './icons/192.png',
   './icons/512.png',
   './icons/maskable-512.png',
+  './icons/badge-96.png',
   './js/main.js',
   './js/db.js',
   './js/store.js',
