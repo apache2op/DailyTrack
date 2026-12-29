@@ -200,8 +200,9 @@ export function paintTheme(resolved, { cache = false } = {}) {
   root.style.setProperty('--main-contrast', safe.mainContrast);
   root.style.setProperty('--error-contrast', safe.errorContrast);
   root.style.setProperty('--accent-on-bg', safe.accentOnBg);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', safe.bg);
+  document.querySelectorAll('meta[name="theme-color"], meta[name="msapplication-TileColor"]').forEach((meta) => {
+    meta.setAttribute('content', safe.bg);
+  });
   if (cache) {
     try {
       const { name, bg, main, caret, sub, subAlt, text, error, errorExtra, colorfulError, colorfulErrorExtra, accentOnBg, mainContrast, errorContrast } = { ...safe, name: resolved.name };

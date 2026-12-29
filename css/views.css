@@ -896,9 +896,16 @@ button.tracker-cell:hover { transform: none; border-color: var(--accent-on-bg); 
 }
 
 /* Accent-line spacing matched to Today */
-.tr-habit { padding: 2px 4px 2px 16px; }
+.tr-habit,
+.tm-habit .tr-habit,
+.tw-row .tr-habit { padding-left: 16px; }
 @media (max-width: 860px) {
   .tm-habit { width: 158px; min-width: 158px; max-width: 158px; }
+}
+@media (max-width: 720px) {
+  .tr-habit,
+  .tm-habit .tr-habit,
+  .tw-row .tr-habit { padding-left: 12px; }
 }
 
 /* Note action aligned right without placeholder status */
