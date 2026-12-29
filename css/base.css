@@ -1011,3 +1011,19 @@ a.footer-item:hover { color: var(--accent-on-bg); }
   border-color: color-mix(in srgb, var(--tile-text) 28%, transparent);
 }
 .theme-tile .theme-tile-dots i { width: 6px; height: 6px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); }
+
+/* Fullscreen safe-area and equal topbar spacing */
+:root { --mobile-safe-bottom: max(10px, env(safe-area-inset-bottom)); }
+@media (max-width: 860px) {
+  .topbar-right { gap: 6px; }
+  .profile-link { position: relative; width: 44px; min-width: 44px; height: 44px; padding: 0; gap: 0; justify-content: center; }
+  .profile-badge {
+    position: absolute; top: 4px; right: 0; min-width: 16px; height: 16px; padding: 0 4px;
+    border-radius: 4px; font-size: 9.5px; line-height: 1; border: 2px solid var(--bg-color);
+  }
+  .main-nav { height: calc(58px + var(--mobile-safe-bottom)); padding-bottom: var(--mobile-safe-bottom); }
+  .view-root { padding-bottom: calc(94px + var(--mobile-safe-bottom)); }
+}
+@media (max-width: 860px) and (display-mode: fullscreen) {
+  .topbar { padding-top: max(6px, calc(env(safe-area-inset-top) - 30px)); }
+}
