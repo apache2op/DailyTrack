@@ -1027,3 +1027,8 @@ a.footer-item:hover { color: var(--accent-on-bg); }
 @media (max-width: 860px) and (display-mode: fullscreen) {
   .topbar { padding-top: max(6px, calc(env(safe-area-inset-top) - 30px)); }
 }
+
+/* Bottom navigation side padding aligned with content */
+@media (max-width: 860px) {
+  .main-nav { padding-left: 12px; padding-right: 12px; }
+}
