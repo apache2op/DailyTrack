@@ -1,7 +1,7 @@
 import { store } from '../store.js';
 import { STARTER_TEMPLATES, timeGroup } from '../templates.js';
 import { scheduleLabel } from '../schedule.js';
-import { openModal, icon, showToast, logoSvg, tileHtml } from '../ui.js';
+import { openModal, icon, showToast, logoSvg, tileHtml, themeSwatchHtml } from '../ui.js';
 import { applyTheme, normalizeThemeName, ensureContrast } from '../theme.js';
 import { THEME_MAP, themeDisplayName } from '../themes.js';
 import { enableNotifications, notificationsSupported } from '../reminders.js';
@@ -79,7 +79,7 @@ export function openOnboarding() {
     return `<button type="button" class="theme-tile ob-theme-tile${active ? ' is-active' : ''}" data-ob="theme" data-value="${esc(name)}" aria-pressed="${active}"
       style="--tile-bg:${esc(t.bg)};--tile-main:${esc(t.main)};--tile-sub:${esc(t.sub)};--tile-text:${esc(ensureContrast(t.text, t.bg, 4.5))};--tile-sub-alt:${esc(t.subAlt)}">
       <span class="theme-tile-name">${esc(themeDisplayName(name))}</span>
-      <span class="theme-bubbles" style="--bubble-bg:${esc(t.bg)};--bubble-main:${esc(t.main)};--bubble-sub:${esc(t.sub)};--bubble-text:${esc(t.text)}" aria-hidden="true"></span>
+      ${themeSwatchHtml(t, 'theme-tile-dots')}
     </button>`;
   }
 

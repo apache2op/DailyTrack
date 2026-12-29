@@ -926,3 +926,8 @@ button.tracker-cell:hover { transform: none; border-color: var(--accent-on-bg); 
   content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
   background: var(--border); pointer-events: none;
 }
+
+/* Today date and live clock */
+.today-date { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.today-date-sep { color: var(--sub-color); opacity: .65; }
+.today-clock { color: var(--accent-on-bg); font-variant-numeric: tabular-nums; letter-spacing: .04em; }

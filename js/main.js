@@ -1,7 +1,7 @@
 // DailyTrack v3 entry point: boot, routing, shell, delegated actions, keyboard.
 import { store, needsOnboarding, sanitizeImportedData } from './store.js';
 import {
-  todayISO, addDays, formatDateLong, formatDateMedium, greetingFor,
+  todayISO, addDays, formatDateLong, formatDateMedium, formatClock, greetingFor,
 } from './dates.js';
 import {
   getTodaySummary, getStreaks, getFlameInfo, isSuccess,
@@ -54,6 +54,11 @@ let actionBusy = false;
 
 function boot() {
   document.body.insertAdjacentHTML('afterbegin', ICON_SPRITE);
+  updateLiveClocks();
+  window.setInterval(updateLiveClocks, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateLiveClocks();
+  });
   watchSystemTheme(() => {
     if (store.state.settings.autoSwitchTheme) applyTheme(store.state.settings, { cache: true });
   });
@@ -322,7 +327,18 @@ function renderApp({ scrollTop = false } = {}) {
   else window.scrollTo(0, prevScroll);
 }
 
+function updateLiveClocks() {
+  const now = new Date();
+  const format = store.state.settings.clockFormat === '12' ? '12' : '24';
+  const text = formatClock(now, format);
+  document.querySelectorAll('[data-live-clock]').forEach((el) => {
+    if (el.textContent !== text) el.textContent = text;
+    el.setAttribute('datetime', now.toISOString());
+  });
+}
+
 function afterRender() {
+  updateLiveClocks();
   // Heatmaps reveal the most recent weeks on small screens.
   app.querySelectorAll('[data-autoscroll="true"]').forEach((el) => {
     el.scrollLeft = el.scrollWidth;
@@ -648,6 +664,11 @@ const ACTIONS = {
     const weekStart = Number(data.weekStart) === 0 ? 0 : 1;
     await store.updateSettings({ weekStart });
     showToast(weekStart === 1 ? 'Weeks now start on Monday.' : 'Weeks now start on Sunday.', { tone: 'success', duration: 2800 });
+  },
+  'set-clock-format': async (data) => {
+    const clockFormat = String(data.clockFormat) === '12' ? '12' : '24';
+    await store.updateSettings({ clockFormat });
+    showToast(clockFormat === '12' ? 'Clock now uses 12-hour time.' : 'Clock now uses 24-hour time.', { tone: 'success', duration: 2800 });
   },
   'export-json': () => {
     const name = downloadJSONBackup();
