@@ -176,7 +176,7 @@ function themeFaviconHref(colors) {
     bg = '#111111';
     main = '#eeeeee';
   }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M0 16Q0 0 16 0h32q16 0 16 16v32q0 16-16 16H16Q0 64 0 48Z" fill="${bg}"/><g fill="none" stroke="${main}" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28.4 19.6v25.8"/><circle cx="20.4" cy="37.5" r="8.1"/><path d="M40.4 19.6v18.8a6.3 6.3 0 0 0 6.3 6.3h2.6"/><path d="M35.4 29h14.2"/></g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M0 16Q0 0 16 0h32q16 0 16 16v32q0 16-16 16H16Q0 64 0 48Z" fill="${bg}"/><g fill="none" stroke="${main}" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28.4 19.6v25.8"/><circle cx="20.4" cy="37.5" r="8.1"/><path d="M42.5 19.6v25.8"/><path d="M35.4 29h14.2"/></g></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 

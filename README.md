@@ -135,7 +135,7 @@ How streaks are counted:
 
 ### PWA, offline and data ownership
 - Installable PWA with a service worker that precaches the app shell and works offline after the first load.
-- Themed launch and browser chrome: `theme-color` and Windows tile color follow the active theme live, the manifest carries matching splash colors, launch reuse and desktop/mobile install screenshots, and page changes use a subtle entrance animation with reduced-motion support.
+- Themed launch and browser chrome: `theme-color` and Windows tile color follow the active theme live, the manifest carries matching splash colors, launch reuse and desktop/mobile install screenshots, Android installs use fullscreen edge-to-edge mode so the bottom navigation blends with every theme, and page changes use a subtle entrance animation with reduced-motion support.
 - Offline check-ins and notes save to IndexedDB immediately and remain there when you return online.
 - IndexedDB storage with a versioned schema. No network calls are made with your data.
 - Automatic v2 migration: on first launch, habits and notes in the old `localStorage` key `habits` are imported, with the raw v2 data kept as a local backup. The old v2 `theme` preference is carried over.
