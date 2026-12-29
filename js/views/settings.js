@@ -196,7 +196,6 @@ export function renderSettings({ store }) {
   </section>`;
 
   const about = `<section class="card settings-card settings-about">
-    <div class="about-art">${logoSvg()}</div>
     <div class="about-copy">
       <div class="about-brandline">
         <span class="brand-lockup brand-lockup--sm">${logoSvg()}<span class="brand-word">dailytrack</span></span>
