@@ -7,7 +7,7 @@ import {
 } from '../schedule.js';
 import { timeGroup } from '../templates.js';
 import {
-  FLAME_LEVELS, getHabitSummary, getHabitHeatmap,
+  getHabitSummary, getHabitHeatmap,
 } from '../stats.js';
 import { icon, flameSvg, flameLabel, tileHtml, percentLabel, statusMeta } from '../ui.js';
 import { heatmapHtml, heatmapLegendHtml } from '../widgets.js';
@@ -26,22 +26,21 @@ function statCardHtml({ label, value, caption, barRatio = null, tone = 'ember' }
 function flamePanelHtml(habit, summary, asOf, weekStart) {
   const { streaks, flame } = summary;
   const isOff = flame.tier === 'off';
-  const levelNames = FLAME_LEVELS.slice(1).map((l) => l.name.replace(' flame', ''));
   const unitShort = streaks.unit === 'week' ? 'wk' : 'd';
-  const ladder = FLAME_LEVELS.slice(1).map((level, i) => {
-    const idx = i + 1;
-    const threshold = flame.thresholds[idx];
-    const reached = flame.levelIndex >= idx;
-    const active = flame.levelIndex === idx;
+  const ladder = flame.ladder.map((level) => {
+    const threshold = level.threshold;
+    const reached = flame.stepIndex >= level.step;
+    const active = flame.stepIndex === level.step;
+    const levelName = level.name.replace(' flame', '');
     return `<span class="tier-step${reached ? ' is-reached' : ''}${active ? ' is-active' : ''}" title="${esc(`${level.name} at ${threshold} ${streaks.unit}${threshold === 1 ? '' : 's'}`)}">
       <i class="tier-dot tier-dot--${level.id}"></i>
-      <span class="tier-name">${esc(levelNames[i])}</span>
+      <span class="tier-name">${esc(levelName)}</span>
       <small>${threshold}${unitShort}</small>
     </span>`;
   }).join('');
 
   const nextText = flame.nextAt == null
-    ? 'Maximum glow reached, your flame is legendary.'
+    ? 'Mega flame reached, your flame is at its biggest.'
     : `Next: ${flame.nextName} at ${flame.nextAt} ${streaks.unit}${flame.nextAt === 1 ? '' : 's'}`;
   const progress = isOff ? 0 : Math.round(flame.progress * 100);
   const unitLabel = `${streaks.unit}${streaks.current === 1 ? '' : 's'}`;
@@ -68,8 +67,8 @@ function flamePanelHtml(habit, summary, asOf, weekStart) {
       <div class="streak-next-row"><span>${esc(nextText)}</span><b>${isOff ? '0%' : `${progress}%`}</b></div>
       <div class="streak-bar"><span style="width:${isOff ? 0 : progress}%"></span></div>
     </div>
-    <div class="flame-ladder" aria-label="Flame colors by streak length">${ladder}</div>
-    <p class="flame-note">${icon('info')} The flame changes color as your streak rises. At 0 it goes out; a single check-in relights it.</p>
+    <div class="flame-ladder" aria-label="Flame sizes by streak length">${ladder}</div>
+    <p class="flame-note">${icon('info')} The flame grows from spark to small, medium, big and mega as your streak rises. At 0 it goes out; a single check-in relights it.</p>
   </section>`;
 }
 
@@ -226,9 +225,9 @@ export function renderHabit(ctx, habitId) {
           <h2 class="section-title">The last year</h2>
           <p class="section-sub">${yearSuccess} day${yearSuccess === 1 ? '' : 's'} logged done or minimum in the last 12 months.</p>
         </div>
-        ${heatmapLegendHtml(habit.color, { showRest: true, showFuture: false })}
+        ${heatmapLegendHtml('var(--main-color)', { showRest: true, showFuture: false })}
       </div>
-      ${heatmapHtml({ columns: heat.columns, color: habit.color, kind: 'habit', weekStart, ariaLabel: `${habit.name} year heatmap` })}
+      ${heatmapHtml({ columns: heat.columns, color: 'var(--main-color)', kind: 'habit', weekStart, ariaLabel: `${habit.name} year heatmap` })}
     </section>
     ${notesTimelineHtml(habit, entries, asOf, today)}
   </div>`;

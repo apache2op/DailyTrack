@@ -71,7 +71,7 @@ const HEATMAP_KIND_MAP = {
 
 export function heatmapHtml({
   columns,
-  color = '#358A66',
+  color = 'var(--main-color)',
   kind = 'aggregate',
   weekStart = 1,
   ariaLabel = 'Activity heatmap',
@@ -146,7 +146,7 @@ export function heatmapHtml({
   <p class="heatmap-scroll-hint">Swipe sideways to see the full year.</p>`;
 }
 
-export function heatmapLegendHtml(color = 'var(--leaf)', { showRest = true, showFuture = true } = {}) {
+export function heatmapLegendHtml(color = 'var(--main-color)', { showRest = true, showFuture = true } = {}) {
   return `<div class="heat-legend" aria-hidden="true">
     <span class="heat-legend-item"><i class="hm-swatch" style="background:var(--heat-empty)"></i>None</span>
     <span class="heat-legend-item"><i class="hm-swatch" style="background:color-mix(in srgb, var(--heat-empty) 72%, ${color} 28%)"></i>Some</span>

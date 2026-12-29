@@ -118,20 +118,26 @@ test('streak: every-N-days schedule only counts due days', () => {
   assert.equal(getStreaks(h, entries, '2026-12-11').current, 0); // 10th missed, 11th not due
 });
 
-test('flame tiers change color as the streak grows and go out at zero', () => {
+test('flame sizes grow from week to week and go out at zero', () => {
   assert.equal(getFlameInfo(0, 'day').tier, 'off');
   assert.equal(getFlameInfo(1, 'day').tier, 'spark');
-  assert.equal(getFlameInfo(3, 'day').tier, 'ember');
-  assert.equal(getFlameInfo(7, 'day').tier, 'blaze');
-  assert.equal(getFlameInfo(14, 'day').tier, 'azure');
-  assert.equal(getFlameInfo(30, 'day').tier, 'aurora');
+  assert.equal(getFlameInfo(6, 'day').tier, 'spark');
+  assert.equal(getFlameInfo(7, 'day').tier, 'small');
+  assert.equal(getFlameInfo(13, 'day').tier, 'small');
+  assert.equal(getFlameInfo(14, 'day').tier, 'medium');
+  assert.equal(getFlameInfo(20, 'day').tier, 'medium');
+  assert.equal(getFlameInfo(21, 'day').tier, 'big');
+  assert.equal(getFlameInfo(27, 'day').tier, 'big');
+  assert.equal(getFlameInfo(28, 'day').tier, 'mega');
   assert.equal(getFlameInfo(99, 'day').progress, 1);
   assert.equal(getFlameInfo(2, 'day').lit, true);
   assert.equal(getFlameInfo(0, 'day').lit, false);
-  assert.equal(getFlameInfo(1, 'week').tier, 'spark');
-  assert.equal(getFlameInfo(2, 'week').tier, 'ember');
-  assert.equal(getFlameInfo(16, 'week').tier, 'aurora');
-  assert.equal(getFlameInfo(2, 'day').nextAt, 3);
+  assert.equal(getFlameInfo(1, 'week').tier, 'small');
+  assert.equal(getFlameInfo(2, 'week').tier, 'medium');
+  assert.equal(getFlameInfo(3, 'week').tier, 'big');
+  assert.equal(getFlameInfo(4, 'week').tier, 'mega');
+  assert.equal(getFlameInfo(16, 'week').tier, 'mega');
+  assert.equal(getFlameInfo(2, 'day').nextAt, 7);
 });
 
 test('weekly flexible habit counts quota, streaks in weeks', () => {
@@ -244,7 +250,7 @@ test('best flame habit picks highest tier and hero goes off when streak breaks',
   ]);
   const best = getBestFlameHabit([h1, h2], index, '2026-12-29', 1);
   assert.equal(best.habit.id, 'h1');
-  assert.equal(best.flame.tier, 'ember'); // 4 day streak
+  assert.equal(best.flame.tier, 'spark'); // 4 day streak
   // If h1 misses the 29th and we view on the 30th, h1 is out; h2 now leads.
   index.get('h1').delete('2026-12-29');
   const next = getBestFlameHabit([h1, h2], index, '2026-12-30', 1);

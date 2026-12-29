@@ -6,11 +6,10 @@ import {
 import {
   getTodaySummary, getStreaks, getFlameInfo, isSuccess,
 } from './stats.js';
-import { isPausedOn, scheduleLabel } from './schedule.js';
 import { ICON_SPRITE } from './icons.js';
-import { applyTheme, watchSystemTheme } from './theme.js';
+import { applyTheme, watchSystemTheme, resolveTheme } from './theme.js';
 import {
-  icon, mascotSvg, mascotMonoSvg, showToast, closeModal, isModalOpen, flameLabel,
+  icon, brandLockup, logoSvg, showToast, closeModal, isModalOpen, flameLabel,
 } from './ui.js';
 import { APP_VERSION } from './templates.js';
 import { renderToday } from './views/today.js';
@@ -25,10 +24,12 @@ import { openDailyNote } from './dialogs/dailyNote.js';
 import { openOnboarding } from './dialogs/onboarding.js';
 import { openCommandPalette } from './dialogs/command.js';
 import { openConfirm } from './dialogs/confirm.js';
+import { openThemePicker } from './dialogs/themePicker.js';
+import { themeDisplayName } from './themes.js';
 import { downloadJSONBackup, downloadCSVExport } from './downloads.js';
 import { downloadRecapCard } from './recap.js';
 import {
-  startReminderScheduler, enableNotifications, downloadHabitICS, notificationsSupported,
+  startReminderScheduler, enableNotifications, downloadHabitICS, notificationsSupported, notificationPermission,
 } from './reminders.js';
 import { esc, formatNum, roundTo, clamp } from './util.js';
 
@@ -53,12 +54,12 @@ let actionBusy = false;
 function boot() {
   document.body.insertAdjacentHTML('afterbegin', ICON_SPRITE);
   watchSystemTheme(() => {
-    if (store.state.settings.theme === 'system') applyTheme('system', { cache: false });
+    if (store.state.settings.autoSwitchTheme) applyTheme(store.state.settings, { cache: true });
   });
 
   store.init()
     .then(async () => {
-      applyTheme(store.state.settings.theme, { cache: true });
+      applyTheme(store.state.settings, { cache: true });
       initTrackerDefaults(true);
       store.subscribe(onStoreChange);
 
@@ -142,18 +143,26 @@ function initTrackerDefaults(force = false) {
 }
 
 function onStoreChange() {
-  applyTheme(store.state.settings.theme, { cache: false });
+  applyTheme(store.state.settings, { cache: true });
   renderApp();
 }
 
 function handleQueryAction() {
   try {
     const params = new URLSearchParams(location.search);
+    let action = null;
     if (params.get('new') === 'habit') {
       params.delete('new');
+      action = 'habit';
+    } else if (params.get('theme') === '1') {
+      params.delete('theme');
+      action = 'theme';
+    }
+    if (action) {
       const qs = params.toString();
       history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash || '#/today'}`);
-      openHabitForm();
+      if (action === 'habit') openHabitForm();
+      else openThemePicker();
     }
   } catch {
     // ignore malformed query strings
@@ -195,86 +204,68 @@ function pageTitle(route) {
 
 // Shell rendering
 
-function sidebarHabitMeta(habit, today, weekStart) {
-  if (isPausedOn(habit, today)) return 'Paused';
-  if (isSuccess(store.getEntry(habit.id, today))) return 'Done';
-  const streaks = getStreaks(habit, store.entriesFor(habit.id), today, weekStart);
-  if (streaks.current > 0) return `${streaks.current}${streaks.unit === 'week' ? 'w' : 'd'}`;
-  return '-';
-}
-
-function brandmarkHtml() {
-  return `<span class="brandmark"><span class="brandmark-mascot">${mascotSvg()}</span></span>`;
-}
-
-function sidebarHtml(route) {
+function topbarHtml(route) {
   const today = todayISO();
   const weekStart = store.state.settings.weekStart ?? 1;
-  const active = store.activeHabits();
   const name = store.state.settings.name?.trim();
   const online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
+  const settings = store.state.settings;
   const summary = getTodaySummary(store.state.habits, store.state.entries, today, weekStart);
-  const todayCount = summary.total > 0 ? `${summary.completed}/${summary.total}` : '';
+  const remaining = summary.due.filter((item) => !item.success).length;
+  const notifOn = settings.notificationsEnabled && notificationsSupported() && notificationPermission() === 'granted';
+  const badge = remaining > 0 ? `<span class="profile-badge">${remaining}</span>` : '';
   const nav = [
-    { name: 'today', label: 'Today', icon: 'sun', count: todayCount },
-    { name: 'tracker', label: 'Tracker', icon: 'calendar' },
-    { name: 'insights', label: 'Insights', icon: 'chart' },
-    { name: 'journal', label: 'Journal', icon: 'journal' },
-  ].map((item) => `<a class="nav-item${route.name === item.name ? ' active' : ''}" href="#/${item.name}"${route.name === item.name ? ' aria-current="page"' : ''}>
-      ${icon(item.icon)}<span>${item.label}</span>${item.count ? `<span class="nav-count">${item.count}</span>` : ''}
+    { name: 'today', label: 'today', icon: 'sun' },
+    { name: 'tracker', label: 'tracker', icon: 'calendar' },
+    { name: 'insights', label: 'insights', icon: 'chart' },
+    { name: 'journal', label: 'journal', icon: 'journal' },
+    { name: 'settings', label: 'settings', icon: 'settings' },
+  ].map((item) => `<a class="nav-item${route.name === item.name ? ' active' : ''}" href="#/${item.name}" aria-label="${item.label}" title="${item.label}"${route.name === item.name ? ' aria-current="page"' : ''}>
+      <span class="nav-ico">${icon(item.icon)}</span><span class="nav-label">${item.label}</span>
     </a>`).join('');
-
-  const habitLinks = active.map((h) => {
-    const isActive = route.name === 'habit' && route.id === h.id;
-    return `<a class="habit-mini${isActive ? ' is-active' : ''}" href="#/habit/${esc(h.id)}"${isActive ? ' aria-current="page"' : ''}>
-      <span class="hdot" style="background:${esc(h.color)}"></span>
-      <span class="hm-name">${esc(h.name)}</span>
-      <span class="mini-step">${esc(sidebarHabitMeta(h, today, weekStart))}</span>
-    </a>`;
-  }).join('');
-
-  const initial = (name || 'D').trim().charAt(0).toUpperCase();
-  return `<aside class="sidebar" aria-label="Main navigation">
-    <a class="side-logo" href="#/today">${brandmarkHtml()}<b>DailyTrack</b></a>
-    <nav class="side-nav">${nav}</nav>
-    <div class="side-label">My habits <button class="tiny-plus" type="button" data-action="new-habit" aria-label="New habit" title="New habit">${icon('plus')}</button></div>
-    <div class="side-habits">${habitLinks || '<div class="side-habits-empty">No habits yet. <button type="button" class="link-btn" data-action="new-habit">Add one</button></div>'}</div>
-    <div class="side-spacer"></div>
-    <div class="local-card${online ? '' : ' is-offline'}">
-      <div class="local-ico">${icon(online ? 'cloud' : 'cloudOff')}</div>
-      <div class="local-copy"><b>${online ? 'Saved on this device' : 'Offline, still saving'}</b><span>${online ? 'Local-first · works offline' : 'Changes stay on this device'}</span></div>
-    </div>
-    <a class="profile${route.name === 'settings' ? ' is-active' : ''}" href="#/settings"${route.name === 'settings' ? ' aria-current="page"' : ''}>
-      <span class="avatar">${esc(initial)}</span>
-      <span class="profile-copy"><b>${esc(name || 'Your space')}</b><span>Settings &amp; data</span></span>
-      ${icon('settings')}
-    </a>
-  </aside>`;
-}
-
-function mobileTopbarHtml(route) {
-  const name = store.state.settings.name?.trim();
-  const initial = (name || 'D').trim().charAt(0).toUpperCase();
-  return `<header class="mobile-topbar">
-    <a class="mt-brand" href="#/today">${brandmarkHtml()}<b>DailyTrack</b></a>
-    <div class="mt-actions">
-      <button class="icon-btn" type="button" data-action="open-command" aria-label="Search and commands">${icon('search')}</button>
-      <a class="mt-avatar${route.name === 'settings' ? ' is-active' : ''}" href="#/settings" aria-label="Settings">${esc(initial)}</a>
+  return `<header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        ${brandLockup({ href: '#/today' })}
+        <nav class="main-nav" aria-label="Main navigation">${nav}</nav>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn topbar-search" type="button" data-action="open-command" aria-label="Search and commands" title="Search and commands (Ctrl+K)">${icon('search')}</button>
+        <button class="icon-btn notif-btn${notifOn ? ' is-on' : ''}" type="button" data-action="toggle-notifications" aria-pressed="${notifOn}" aria-label="${notifOn ? 'Turn browser notifications off' : 'Turn browser notifications on'}" title="${notifOn ? 'Notifications on' : 'Notifications off'}">${icon('bell')}</button>
+        <a class="profile-link${route.name === 'settings' ? ' is-active' : ''}" href="#/settings"${route.name === 'settings' ? ' aria-current="page"' : ''} aria-label="${esc(name || 'Your space')}, settings and data. ${remaining} habit${remaining === 1 ? '' : 's'} left today." title="${esc(name || 'Your space')} · ${esc(online ? 'saved on this device' : 'offline, still saving')}">
+          <span class="profile-avatar">${icon('user')}</span>
+          <span class="profile-name">${esc(name || 'your space')}</span>
+          ${badge}
+        </a>
+      </div>
     </div>
   </header>`;
 }
 
-function dockHtml(route) {
-  const tab = (name, iconName, label) => `<a class="dock-tab${route.name === name ? ' active' : ''}" href="#/${name}"${route.name === name ? ' aria-current="page"' : ''}>
-      <span class="dock-ico">${icon(iconName)}</span><span>${label}</span>
-    </a>`;
-  return `<nav class="dock" aria-label="Primary">
-    ${tab('today', 'sun', 'Today')}
-    ${tab('tracker', 'calendar', 'Tracker')}
-    <button class="dock-plus" type="button" data-action="new-habit" aria-label="New habit">${icon('plus')}</button>
-    ${tab('insights', 'chart', 'Insights')}
-    ${tab('journal', 'journal', 'Journal')}
-  </nav>`;
+function footerHtml() {
+  const online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
+  const resolved = resolveTheme(store.state.settings);
+  const themeLabel = resolved.name === 'custom' ? 'custom theme' : themeDisplayName(resolved.name);
+  return `<div class="shortcut-hints" aria-hidden="true">
+    <span><kbd>N</kbd> new habit</span>
+    <span><kbd>/</kbd> or <kbd>Ctrl</kbd><kbd>K</kbd> command line</span>
+    <span><kbd>T</kbd> themes</span>
+  </div>
+  <footer class="app-footer">
+    <div class="footer-left">
+      <span class="local-card${online ? '' : ' is-offline'}" role="status">
+        <span class="local-ico">${icon(online ? 'cloud' : 'cloudOff')}</span>
+        <span class="local-copy"><b>${online ? 'saved on this device' : 'offline, still saving'}</b><span>${online ? 'local-first · works offline' : 'changes stay on this device'}</span></span>
+      </span>
+      <span class="footer-item">${icon('shield')} no account</span>
+      <span class="footer-item">${icon('cloudOff')} works offline</span>
+      <a class="footer-item" href="#/settings">${icon('database')} your data</a>
+    </div>
+    <div class="footer-right">
+      <button class="footer-theme-btn" type="button" data-action="open-theme-picker" aria-label="Change theme, current: ${esc(themeLabel)}" title="Change theme (T)">${icon('palette')}<span>${esc(themeLabel)}</span></button>
+      <span class="footer-version">${icon('tag')}<span>v${esc(APP_VERSION)}</span></span>
+    </div>
+  </footer>`;
 }
 
 function renderRoute(route) {
@@ -307,7 +298,7 @@ function renderApp({ scrollTop = false } = {}) {
   }
   ui.now = new Date();
   const viewHtml = renderRoute(currentRoute);
-  app.innerHTML = `${sidebarHtml(currentRoute)}<div class="app-main">${mobileTopbarHtml(currentRoute)}<main id="view-root" class="view-root">${viewHtml}</main><footer class="app-footer"><span class="footer-brand"><span class="footer-mark">${mascotMonoSvg()}</span>DailyTrack v${esc(APP_VERSION)}</span><span>Stored in this browser</span><span>Works offline</span></footer></div>${dockHtml(currentRoute)}`;
+  app.innerHTML = `${topbarHtml(currentRoute)}<main id="view-root" class="view-root">${viewHtml}</main>${footerHtml()}`;
   document.title = `${pageTitle(currentRoute)} · DailyTrack`;
   lastRenderedKey = currentRoute.key;
   if (focusSelector) {
@@ -564,7 +555,7 @@ function handleImportFile(input) {
         danger: true,
         onConfirm: async () => {
           await store.importData(raw);
-          applyTheme(store.state.settings.theme, { cache: true });
+          applyTheme(store.state.settings, { cache: true });
           resetUiAfterImport();
           if (currentRoute.name === 'habit' && !store.getHabit(currentRoute.id)) {
             location.hash = '#/today';
@@ -612,11 +603,33 @@ const ACTIONS = {
     ui.trackerMonth = { year: now.getFullYear(), month: now.getMonth() };
     renderApp();
   },
+  'open-theme-picker': () => openThemePicker(),
+  'toggle-notifications': async () => {
+    const settings = store.state.settings;
+    const on = settings.notificationsEnabled && notificationsSupported() && notificationPermission() === 'granted';
+    if (on) {
+      await store.updateSettings({ notificationsEnabled: false });
+      showToast('Browser nudges off.', { tone: 'success', duration: 2200 });
+      return;
+    }
+    if (!notificationsSupported()) {
+      showToast('This browser does not support notifications.', { tone: 'error' });
+      return;
+    }
+    const res = await enableNotifications();
+    if (res.granted) {
+      await store.updateSettings({ notificationsEnabled: true });
+      showToast('Browser nudges on. They work while DailyTrack is open.', { tone: 'success' });
+    } else {
+      await store.updateSettings({ notificationsEnabled: false });
+      showToast("Notifications weren't allowed. You can allow them in your browser's site settings.", { tone: 'error', duration: 6500 });
+    }
+  },
   'set-theme': async (data) => {
-    const theme = data.themeValue;
-    await store.updateSettings({ theme });
-    const label = theme === 'system' ? 'System' : theme === 'dark' ? 'Dark' : 'Light';
-    showToast(`${label} theme on.`, { tone: 'success', duration: 2600 });
+    const theme = data.themeValue || data.theme;
+    if (!theme) return;
+    await store.updateSettings({ theme, customTheme: null });
+    showToast(`${themeDisplayName(store.state.settings.theme)} theme on.`, { tone: 'success', duration: 2200 });
   },
   'set-week-start': async (data) => {
     const weekStart = Number(data.weekStart) === 0 ? 0 : 1;
@@ -715,6 +728,15 @@ function onDocumentChange(event) {
     handleNotificationsToggle(target);
   } else if (target.id === 'import-file') {
     handleImportFile(target);
+  } else if (target.id === 'auto-switch-theme') {
+    store.updateSettings({ autoSwitchTheme: target.checked }).catch((err) => {
+      console.error(err);
+      showToast('Could not update the theme setting.', { tone: 'error' });
+    });
+  } else if (target.id === 'theme-light-select') {
+    store.updateSettings({ themeLight: target.value }).catch((err) => console.error(err));
+  } else if (target.id === 'theme-dark-select') {
+    store.updateSettings({ themeDark: target.value }).catch((err) => console.error(err));
   }
 }
 
@@ -762,6 +784,9 @@ function onGlobalKeydown(event) {
   } else if (key === '/') {
     event.preventDefault();
     openCommandPalette();
+  } else if (key === 't' || key === 'T') {
+    event.preventDefault();
+    openThemePicker();
   } else if (['1', '2', '3', '4', '5'].includes(key)) {
     const page = ['today', 'tracker', 'insights', 'journal', 'settings'][Number(key) - 1];
     event.preventDefault();

@@ -1,14 +1,15 @@
 {
   "id": "./",
-  "name": "DailyTrack: Small habits, daily glow",
+  "name": "DailyTrack: small habits, daily glow",
   "short_name": "DailyTrack",
-  "description": "A local-first habit tracker with daily streaks, notes and insights. No account, no cloud, works offline.",
+  "description": "A local-first habit tracker with fair streaks, notes and insights. No account, no cloud, works offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
-  "background_color": "#F8F3EB",
-  "theme_color": "#F8F3EB",
+  "orientation": "any",
+  "background_color": "#323437",
+  "theme_color": "#323437",
   "lang": "en",
   "dir": "ltr",
   "categories": ["productivity", "lifestyle", "health"],
@@ -45,6 +46,13 @@
       "short_name": "New habit",
       "description": "Create a new habit",
       "url": "./?new=habit",
+      "icons": [{ "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Themes",
+      "short_name": "Themes",
+      "description": "Open the theme picker",
+      "url": "./?theme=1#/settings",
       "icons": [{ "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {

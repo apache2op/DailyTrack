@@ -27,38 +27,41 @@ export const FLAME_LEVELS = [
     id: 'spark',
     name: 'Spark',
     short: 'Spark',
-    description: 'The first step of a new streak.',
+    description: 'A tiny flame for the first days of a new streak.',
   },
   {
-    id: 'ember',
-    name: 'Ember',
-    short: 'Ember',
-    description: 'Warming up. Longer streaks keep it burning.',
+    id: 'small',
+    name: 'Small flame',
+    short: 'Small',
+    description: 'One week in. The flame is small and steady.',
   },
   {
-    id: 'blaze',
-    name: 'Blaze',
-    short: 'Blaze',
-    description: 'A strong flame. The streak is holding.',
+    id: 'medium',
+    name: 'Medium flame',
+    short: 'Medium',
+    description: 'Two weeks in. The flame is growing.',
   },
   {
-    id: 'azure',
-    name: 'Azure flame',
-    short: 'Azure',
-    description: 'A steady blue flame for a strong streak.',
+    id: 'big',
+    name: 'Big flame',
+    short: 'Big',
+    description: 'Three weeks in. A big, steady flame.',
   },
   {
-    id: 'aurora',
-    name: 'Aurora flame',
-    short: 'Aurora',
-    description: 'The top tier. The streak has burned for a long time.',
+    id: 'mega',
+    name: 'Mega flame',
+    short: 'Mega',
+    description: 'Four weeks or more. The flame is at its biggest.',
   },
 ];
 
+// Daily streaks grow through spark -> small (1w) -> medium (2w) -> big (3w) -> mega (4w+).
+// Weekly-flexible streaks start at small after their first completed week.
 export const FLAME_THRESHOLDS = {
-  day: [0, 1, 3, 7, 14, 30],
-  week: [0, 1, 2, 4, 8, 16],
+  day: [0, 1, 7, 14, 21, 28],
+  week: [0, 1, 2, 3, 4],
 };
+export const FLAME_WEEK_LEVELS = [0, 2, 3, 4, 5];
 
 export function entryOn(entries, dateISO) {
   if (!entries) return null;
@@ -113,31 +116,42 @@ export function getStatusOn(habit, dateISO, entries, todayISOValue) {
 }
 
 export function getFlameInfo(streak, unit = 'day') {
-  const thresholds = FLAME_THRESHOLDS[unit === 'week' ? 'week' : 'day'];
+  const isWeek = unit === 'week';
+  const thresholds = FLAME_THRESHOLDS[isWeek ? 'week' : 'day'];
+  const levelIndices = isWeek ? FLAME_WEEK_LEVELS : [0, 1, 2, 3, 4, 5];
   const value = Math.max(0, Number(streak) || 0);
   let idx = 0;
   for (let i = 0; i < thresholds.length; i += 1) {
     if (value >= thresholds[i]) idx = i;
   }
-  const level = FLAME_LEVELS[idx];
+  const levelIndex = levelIndices[idx];
+  const level = FLAME_LEVELS[levelIndex];
   const threshold = thresholds[idx];
-  const nextAt = idx < thresholds.length - 1 ? thresholds[idx + 1] : null;
-  const nextName = idx < thresholds.length - 1 ? FLAME_LEVELS[idx + 1].name : null;
+  const hasNext = idx < thresholds.length - 1;
+  const nextAt = hasNext ? thresholds[idx + 1] : null;
+  const nextName = hasNext ? FLAME_LEVELS[levelIndices[idx + 1]].name : null;
   const progress = nextAt == null ? 1 : Math.min(1, Math.max(0, (value - threshold) / (nextAt - threshold)));
+  const ladder = [];
+  for (let i = 1; i < thresholds.length; i += 1) {
+    const li = levelIndices[i];
+    ladder.push({ ...FLAME_LEVELS[li], threshold: thresholds[i], step: i });
+  }
   return {
     tier: level.id,
     name: level.name,
     shortName: level.short,
     description: level.description,
     streak: value,
-    unit: unit === 'week' ? 'week' : 'day',
-    levelIndex: idx,
+    unit: isWeek ? 'week' : 'day',
+    levelIndex,
+    stepIndex: idx,
     threshold,
     nextAt,
     nextName,
     progress,
-    lit: idx > 0,
+    lit: levelIndex > 0,
     thresholds,
+    ladder,
   };
 }
 

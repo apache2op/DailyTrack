@@ -5,15 +5,17 @@ import {
   getWeeklyReview, getBestFlameHabit, getDayAggregate,
 } from './stats.js';
 import { downloadBlob } from './util.js';
+import { accessiblePalette, resolveTheme } from './theme.js';
 
-const TIER_STYLES = {
-  off: { bg1: '#3A322C', bg2: '#1E1916', fg: '#F8EFE5', sub: '#D9CCBF', outer: '#9C8F82', mid: '#7F7367', core: '#6D6257', glow: 'rgba(255,255,255,.06)' },
-  spark: { bg1: '#FFE07A', bg2: '#F1AC2A', fg: '#2B1B08', sub: '#4B300B', outer: '#FFA51F', mid: '#FFD95C', core: '#FFF7D6', glow: 'rgba(255,255,255,.3)' },
-  ember: { bg1: '#FFA055', bg2: '#F66E15', fg: '#2A180B', sub: '#3B1D08', outer: '#F26A12', mid: '#FFA43C', core: '#FFF1C9', glow: 'rgba(255,244,213,.4)' },
-  blaze: { bg1: '#FF8154', bg2: '#EE5A28', fg: '#2A120A', sub: '#2A120A', outer: '#E53612', mid: '#FF7B30', core: '#FFE7B5', glow: 'rgba(255,240,210,.34)' },
-  azure: { bg1: '#1C63D6', bg2: '#10429A', fg: '#F8FBFF', sub: '#EAF2FF', outer: '#1D6FE8', mid: '#5FB4FF', core: '#E6F7FF', glow: 'rgba(176,224,255,.36)' },
-  aurora: { bg1: '#6D37D8', bg2: '#962C82', fg: '#FFF9FF', sub: '#F6DFFF', outer: '#8646F5', mid: '#F06BE0', core: '#FFF2C8', glow: 'rgba(255,224,250,.36)' },
-};
+const TIER_SCALES = { spark: 0.58, small: 0.7, medium: 0.82, big: 0.94, mega: 1.06 };
+
+function mixHex(hexA, hexB, amount) {
+  const a = hexA.replace('#', '');
+  const b = hexB.replace('#', '');
+  const pa = [0, 2, 4].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [0, 2, 4].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return `#${pa.map((v, i) => Math.round(v * (1 - amount) + pb[i] * amount).toString(16).padStart(2, '0')).join('')}`;
+}
 
 function makeCanvas(w, h) {
   const canvas = document.createElement('canvas');
@@ -34,7 +36,7 @@ function roundRect(ctx, x, y, w, h, r) {
 }
 
 function fitText(ctx, text, x, y, maxWidth, {
-  font = '600 40px "Manrope", sans-serif', color = '#231E1A', align = 'left', minSize = 24,
+  font = '600 40px "Roboto Mono", sans-serif', color = '#231E1A', align = 'left', minSize = 24,
 } = {}) {
   let size = Number((/(\d+)px/.exec(font) || [])[1] || 40);
   ctx.textAlign = align;
@@ -90,9 +92,9 @@ function drawFlame(ctx, cx, topY, scale, style, lit) {
   const s = scale * 4.2;
   ctx.translate(cx - 32 * s, topY);
   ctx.scale(s, s);
-  const outer = new Path2D('M33 4c2 12 16 20 17 38 1 18-9 32-18 32S13 60 14 43c1-12 8-19 11-30 3 7 6 12 8 16 2-8 1-16 0-25z');
-  const mid = new Path2D('M32 32c5 8 10 13 9 22-1 7-5 11-9 11s-8-4-9-11c-1-8 4-13 5-19 1 3 2 5 4 7 0-4 0-7 0-10z');
-  const core = new Path2D('M32 49c3 4 5 7 4 11-1 4-3 6-4 6s-4-2-4-6c0-4 2-7 4-11z');
+  const outer = new Path2D('M32 11c8 9 20 21 20 36 0 14-9 25-20 25s-20-11-20-25c0-15 12-27 20-36z');
+  const mid = new Path2D('M32 35c5 5 11 11 11 19 0 8-5 14-11 14s-11-6-11-14c0-8 6-14 11-19z');
+  const core = new Path2D('M32 50c2.4 3 5.5 5.5 5.5 9.5 0 4.2-2.5 7-5.5 7s-5.5-2.8-5.5-7c0-4 3.1-6.5 5.5-9.5z');
   ctx.fillStyle = style.outer;
   ctx.fill(outer);
   ctx.fillStyle = style.mid;
@@ -104,30 +106,43 @@ function drawFlame(ctx, cx, topY, scale, style, lit) {
 
 function drawBrandmark(ctx, x, y, size) {
   ctx.save();
-  const g = ctx.createLinearGradient(x, y, x + size, y + size);
-  g.addColorStop(0, '#FF9D57');
-  g.addColorStop(1, '#FF7A1A');
-  ctx.fillStyle = g;
-  roundRect(ctx, x, y, size, size, size * 0.3);
+  ctx.fillStyle = '#323437';
+  roundRect(ctx, x, y, size, size, size * 0.24);
   ctx.fill();
-  // minimal flame mark
-  ctx.translate(x + size * 0.5, y + size * 0.52);
+  ctx.translate(x, y);
   const s = size / 64;
   ctx.scale(s, s);
-  ctx.fillStyle = '#FFF8E9';
-  const outer = new Path2D('M3 -26c2 9 13 15 14 28 1 12-6 22-14 22S-11 14-10 2c1-9 6-14 8-22 2 5 5 9 6 11 1-6 1-11-1-17z');
-  ctx.fill(outer);
-  ctx.fillStyle = '#FF7A1A';
-  const inner = new Path2D('M0 -4c4 5 8 10 7 16-1 5-4 8-7 8s-6-3-7-8c-1-6 3-9 4-14 1 2 2 4 3 5 0-3 0-5 0-7z');
-  ctx.fill(inner);
+  ctx.strokeStyle = '#e2b714';
+  ctx.lineWidth = 5.2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  roundRect(ctx, 5, 5, 54, 54, 14);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(28.4, 19.6);
+  ctx.lineTo(28.4, 45.4);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(20.4, 37.5, 8.1, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(40.4, 19.6);
+  ctx.lineTo(40.4, 38.4);
+  ctx.quadraticCurveTo(40.4, 44.7, 46.7, 44.7);
+  ctx.lineTo(49.4, 44.7);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(35.4, 29);
+  ctx.lineTo(49.6, 29);
+  ctx.stroke();
   ctx.restore();
 }
 
 export async function generateRecapBlob() {
   try {
     await Promise.all([
-      document.fonts.load('560 40px Newsreader'),
-      document.fonts.load('500 20px Manrope'),
+      document.fonts.load('500 40px "Roboto Mono"'),
+      document.fonts.load('600 40px "Lexend Deca"'),
     ]);
     await document.fonts.ready;
   } catch {
@@ -171,11 +186,11 @@ export async function generateRecapBlob() {
   // Header
   drawBrandmark(ctx, M, 62, 58);
   ctx.fillStyle = '#231E1A';
-  ctx.font = '700 42px "Newsreader", sans-serif';
+  ctx.font = '600 42px "Lexend Deca", sans-serif';
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
-  ctx.fillText('DailyTrack', M + 76, 92);
-  ctx.font = '700 20px "Manrope", sans-serif';
+  ctx.fillText('dailytrack', M + 76, 92);
+  ctx.font = '700 20px "Roboto Mono", sans-serif';
   ctx.fillStyle = '#8A7562';
   ctx.textAlign = 'right';
   const weekLabel = `Weekly recap · ${formatWeekRange(today, weekStartDay)}`;
@@ -184,17 +199,21 @@ export async function generateRecapBlob() {
   // Headline
   ctx.textAlign = 'left';
   ctx.fillStyle = '#231E1A';
-  ctx.font = '700 68px "Newsreader", sans-serif';
+  ctx.font = '700 68px "Roboto Mono", sans-serif';
   ctx.fillText('This week, in habits.', M, 202);
   const namePart = settings.name ? `${settings.name}'s week in review` : 'Week in review';
-  ctx.font = '500 26px "Manrope", sans-serif';
+  ctx.font = '500 26px "Roboto Mono", sans-serif';
   ctx.fillStyle = '#7A6756';
   ctx.fillText(`${namePart} · ${formatDateMedium(weekStart)} – ${formatDateMedium(today)}`, M + 2, 256);
 
   // Streak hero card
   const flame = best?.flame || null;
   const tier = flame?.tier || 'off';
-  const style = TIER_STYLES[tier] || TIER_STYLES.off;
+  const palette = accessiblePalette(resolveTheme(settings).colors);
+  const litFlame = tier !== 'off';
+  const style = litFlame
+    ? { bg1: palette.subAlt, bg2: palette.bg, fg: palette.text, sub: palette.sub, outer: palette.main, mid: mixHex(palette.main, '#ffffff', 0.28), core: mixHex(palette.main, '#ffffff', 0.58), glow: 'rgba(255,255,255,.07)' }
+    : { bg1: palette.subAlt, bg2: palette.bg, fg: palette.text, sub: palette.sub, outer: palette.sub, mid: palette.sub, core: palette.sub, glow: 'rgba(0,0,0,0)' };
   const heroX = M;
   const heroY = 308;
   const heroW = W - M * 2;
@@ -222,7 +241,7 @@ export async function generateRecapBlob() {
   // tier chip
   const rawFlameName = flame?.name || '';
   const chipText = tier === 'off' ? 'Flame is out' : (rawFlameName.toLowerCase().includes('flame') ? rawFlameName : `${rawFlameName} flame`);
-  ctx.font = '700 20px "Manrope", sans-serif';
+  ctx.font = '700 20px "Roboto Mono", sans-serif';
   const chipW = ctx.measureText(chipText).width + 42;
   ctx.fillStyle = tier === 'off' ? 'rgba(255,255,255,.1)' : 'rgba(35,30,26,.1)';
   roundRect(ctx, heroX + 36, heroY + 34, chipW, 40, 20);
@@ -235,31 +254,31 @@ export async function generateRecapBlob() {
   // streak number
   const current = best?.streaks?.current ?? 0;
   const unit = best?.streaks?.unit || 'day';
-  ctx.font = '700 170px "Newsreader", sans-serif';
+  ctx.font = '700 170px "Roboto Mono", sans-serif';
   ctx.fillStyle = style.fg;
   ctx.textBaseline = 'alphabetic';
   ctx.fillText(String(current), heroX + 34, heroY + 240);
   const numW = ctx.measureText(String(current)).width;
-  ctx.font = '600 38px "Newsreader", sans-serif';
+  ctx.font = '600 38px "Roboto Mono", sans-serif';
   ctx.fillText(`${unit}${current === 1 ? '' : 's'}`, heroX + 52 + numW, heroY + 214);
-  ctx.font = '600 23px "Manrope", sans-serif';
+  ctx.font = '600 23px "Roboto Mono", sans-serif';
   ctx.fillStyle = style.sub;
   ctx.fillText(`Best streak · ${best?.streaks?.best ?? 0} ${unit}${(best?.streaks?.best ?? 0) === 1 ? '' : 's'}`, heroX + 54 + numW, heroY + 246);
 
   // habit name / encouragement
   const heroHabit = best ? best.habit.name : 'Add a habit to light your flame';
   fitText(ctx, heroHabit, heroX + 40, heroY + 330, heroW - 360, {
-    font: '600 38px "Newsreader", sans-serif', color: style.fg, minSize: 26,
+    font: '600 38px "Roboto Mono", sans-serif', color: style.fg, minSize: 26,
   });
-  ctx.font = '500 22px "Manrope", sans-serif';
+  ctx.font = '500 22px "Roboto Mono", sans-serif';
   ctx.fillStyle = style.sub;
   const heroLine = tier === 'off'
     ? 'A missed day puts it out, one check-in relights it.'
     : (flame?.description || 'Small steps, steady glow.');
-  fitText(ctx, heroLine, heroX + 40, heroY + 372, heroW - 360, { font: '500 22px "Manrope", sans-serif', color: style.sub, minSize: 17 });
+  fitText(ctx, heroLine, heroX + 40, heroY + 372, heroW - 360, { font: '500 22px "Roboto Mono", sans-serif', color: style.sub, minSize: 17 });
 
   // flame art on right
-  drawFlame(ctx, heroX + heroW - 168, heroY + 70, 1.02, style, tier !== 'off');
+  drawFlame(ctx, heroX + heroW - 168, heroY + 70, 1.02 * (TIER_SCALES[tier] || 1), style, tier !== 'off');
 
   // Stats tiles
   const tiles = [
@@ -286,15 +305,15 @@ export async function generateRecapBlob() {
     roundRect(ctx, x, tileY, tileW, tileH, 30);
     ctx.stroke();
     ctx.fillStyle = '#93806D';
-    ctx.font = '700 18px "Manrope", sans-serif';
+    ctx.font = '700 18px "Roboto Mono", sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     ctx.fillText(tile.label, x + 26, tileY + 48);
     ctx.fillStyle = '#231E1A';
-    ctx.font = '700 70px "Newsreader", sans-serif';
+    ctx.font = '700 70px "Roboto Mono", sans-serif';
     ctx.fillText(tile.value, x + 24, tileY + 126);
     ctx.fillStyle = '#8A7765';
-    ctx.font = '500 19px "Manrope", sans-serif';
+    ctx.font = '500 19px "Roboto Mono", sans-serif';
     ctx.fillText(tile.sub, x + 26, tileY + 158);
   });
 
@@ -315,41 +334,40 @@ export async function generateRecapBlob() {
   ctx.stroke();
 
   if (best?.habit) {
-    const hc = best.habit.color || '#E06A1F';
-    ctx.fillStyle = hc;
+    ctx.fillStyle = palette.main;
     roundRect(ctx, M + 28, stripY + 38, 98, 98, 28);
     ctx.fill();
-    ctx.fillStyle = '#FFFDF8';
-    ctx.font = '700 50px "Newsreader", sans-serif';
+    ctx.fillStyle = palette.mainContrast;
+    ctx.font = '700 50px "Roboto Mono", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(String(best.habit.name || 'H').trim().charAt(0).toUpperCase(), M + 77, stripY + 90);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#93806D';
-    ctx.font = '700 18px "Manrope", sans-serif';
+    ctx.font = '700 18px "Roboto Mono", sans-serif';
     ctx.fillText('TOP HABIT THIS WEEK', M + 152, stripY + 58);
-    fitText(ctx, best.habit.name, M + 150, stripY + 106, heroW - 380, { font: '700 42px "Newsreader", sans-serif', color: '#231E1A', minSize: 28 });
+    fitText(ctx, best.habit.name, M + 150, stripY + 106, heroW - 380, { font: '700 42px "Roboto Mono", sans-serif', color: '#231E1A', minSize: 28 });
     ctx.fillStyle = '#7A6756';
-    ctx.font = '500 22px "Manrope", sans-serif';
+    ctx.font = '500 22px "Roboto Mono", sans-serif';
     const streakBit = best.streaks.current > 0 ? ` · ${best.streaks.current} ${unit} streak` : ' · flame is resting';
-    fitText(ctx, `${review.topHabit ? `${review.topHabit.count} check-in${review.topHabit.count === 1 ? '' : 's'} this week` : 'A new beginning this week'}${streakBit}`, M + 152, stripY + 140, heroW - 180, { font: '500 22px "Manrope", sans-serif', color: '#7A6756', minSize: 17 });
+    fitText(ctx, `${review.topHabit ? `${review.topHabit.count} check-in${review.topHabit.count === 1 ? '' : 's'} this week` : 'A new beginning this week'}${streakBit}`, M + 152, stripY + 140, heroW - 180, { font: '500 22px "Roboto Mono", sans-serif', color: '#7A6756', minSize: 17 });
   } else {
     ctx.fillStyle = '#7A6756';
-    ctx.font = '600 34px "Newsreader", sans-serif';
+    ctx.font = '600 34px "Roboto Mono", sans-serif';
     ctx.fillText('Add a habit to light your first flame.', M + 40, stripY + 102);
   }
 
   // Footer
   ctx.fillStyle = '#231E1A';
-  ctx.font = '600 32px "Newsreader", sans-serif';
+  ctx.font = '600 32px "Roboto Mono", sans-serif';
   ctx.fillText('Rest days never break your flame.', M, 1246);
   ctx.fillStyle = '#7A6756';
-  ctx.font = '500 24px "Manrope", sans-serif';
+  ctx.font = '500 24px "Roboto Mono", sans-serif';
   ctx.fillText('Keep showing up.', M, 1286);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#9A8775';
-  ctx.font = '600 20px "Manrope", sans-serif';
+  ctx.font = '600 20px "Roboto Mono", sans-serif';
   ctx.fillText('Small habits, daily glow. · Saved locally on my device', W - M, 1286);
   ctx.textAlign = 'left';
 

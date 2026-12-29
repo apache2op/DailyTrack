@@ -9,7 +9,7 @@ import {
   getMoodInsight, getHabitSummary,
 } from '../stats.js';
 import {
-  icon, flameSvg, flameLabel, tileHtml, ringHtml, percentLabel, mascotSvg,
+  icon, flameSvg, flameLabel, tileHtml, ringHtml, percentLabel, logoSvg,
 } from '../ui.js';
 import { heatmapHtml, heatmapLegendHtml } from '../widgets.js';
 import { esc, clamp01, formatNum } from '../util.js';
@@ -140,7 +140,7 @@ export function renderInsights(ctx) {
   if (active.length === 0) {
     return `<div class="view insights-view">${head}
       <div class="card empty-block">
-        <div class="empty-art empty-art--small">${mascotSvg()}</div>
+        <div class="empty-art empty-art--small">${logoSvg()}</div>
         <h2>Nothing to reflect on yet</h2>
         <p>Add a habit and check in for a few days. Your weekly review, trends and heatmap will show up here.</p>
         <div class="empty-action"><button class="btn btn-primary" type="button" data-action="new-habit">${icon('plus')} Add a habit</button></div>
@@ -188,10 +188,10 @@ export function renderInsights(ctx) {
 
   const heatHtml = `<section class="card insight-heatmap" aria-label="Year heatmap">
     <div class="section-head">
-      <div><h2 class="section-title">A year in pixels</h2><p class="section-sub">Each square is a day. Darker green means more of that day's scheduled check-ins were completed. Empty days had nothing due.</p></div>
-      ${heatmapLegendHtml('var(--leaf)', { showRest: true, showFuture: false })}
+      <div><h2 class="section-title">A year in pixels</h2><p class="section-sub">Each square is a day. Brighter squares mean more of that day's scheduled check-ins were completed. Empty days had nothing due.</p></div>
+      ${heatmapLegendHtml('var(--main-color)', { showRest: true, showFuture: false })}
     </div>
-    ${heatmapHtml({ columns: aggregateHeat.columns, color: '#358A66', kind: 'aggregate', weekStart, ariaLabel: 'All-habits year heatmap' })}
+    ${heatmapHtml({ columns: aggregateHeat.columns, color: 'var(--main-color)', kind: 'aggregate', weekStart, ariaLabel: 'All-habits year heatmap' })}
   </section>`;
 
   const habitCards = active.map((h) => habitCardHtml(h, store, today, weekStart)).join('');
