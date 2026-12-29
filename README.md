@@ -2,8 +2,6 @@
 
 A local-first habit tracker PWA for desktop and mobile. Current release: v3.2.0.
 
-Created by apache2op. Design inspired by Monkeytype.
-
 No account, no cloud, no noise. Your habits, notes and settings stay in your browser on your device, and the app keeps working offline once loaded.
 
 v3 rebuilds the app around a Today-first check-in, fair streak rules and a living flame. It stays a zero-build static PWA you can host on GitHub Pages.
