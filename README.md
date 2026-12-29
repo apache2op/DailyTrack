@@ -30,6 +30,7 @@ The screenshots show the default `serika dark` theme. Every part of the interfac
 - Click or tap a habit row to open the day sheet: change status, log a minimum day, adjust the value, add a timer, or write a note for that day.
 - Use the Undo action in the toast after any change, including check-ins, skips, archive, restore and delete.
 - Add a short reflection in "A line for today" with optional mood and energy. It stays on this device.
+- The date line shows a live `hh:mm:ss` clock. Switch between 24-hour and 12-hour time in Settings > Clock format.
 
 ### 3. Create and manage habits
 - Add a habit from the "new habit" button on desktop, the floating `+` button on phones and tablets, the `N` shortcut, or Settings > Habits.
@@ -121,7 +122,7 @@ How streaks are counted:
 ### Monkeytype-style UI, themes and accessibility
 - Flat, high-contrast Monkeytype-style layout: sticky header with "dt" keycap logo, tiny "small habits" sub-label, icon navigation, bell notification toggle and profile name with badge; centered content; shortcut hints above the footer; footer links on the left with the theme toggle and version number on the right (the footer is hidden in the mobile and tablet layout).
 - Desktop content opens up to a 1536px-wide grid with 32px gutters, matching Monkeytype's wide content column instead of leaving large side margins on big screens.
-- 187 named themes adapted from Monkeytype (GPL-3.0): serika dark by default, plus search, favorites, random selection, auto light/dark switching and a live custom palette editor for ten color slots.
+- 188 named themes: 187 adapted from Monkeytype (GPL-3.0) plus a custom Kuromi-inspired palette, with serika dark by default, plus search, favorites, random selection, auto light/dark switching and a live custom palette editor for ten color slots.
 - Clicking the footer theme button or pressing `T` opens a compact Monkeytype-style theme window with search, favorites, swatches, keyboard navigation and live hover previews; Settings > Change theme opens the full preset grid and custom palette editor.
 - Habit icon tiles, progress rings, check buttons, row accent lines, heatmaps and the streak flame all follow the active theme accent, so every part of the UI recolors together. The old per-habit color picker has been removed.
 - Animated `rgb` theme rotates the accent color (and theme-colored icons and flame) through green, cyan, violet, red and yellow every 5 seconds, with `prefers-reduced-motion` respected.
@@ -243,7 +244,7 @@ DailyTrack/
 ## Credits and license
 
 - Website and code: apache2op. MIT License. See [LICENSE](LICENSE).
-- Design inspired by Monkeytype (monkeytypegame/monkeytype), including its landing-style layout, theme system and tab icon. Theme names and palettes are adapted from Monkeytype under GPL-3.0.
+- Design inspired by Monkeytype (monkeytypegame/monkeytype), including its landing-style layout, theme system and tab icon. Theme names and palettes are adapted from Monkeytype under GPL-3.0. The Kuromi theme is a custom DailyTrack palette inspired by Sanrio's Kuromi; Sanrio characters are the property of Sanrio.
 - DailyTrack "dt" keycap logo: `icons/logo.svg` (favicon), `icons/logo-mono.svg` (mask icon) and generated PNG app icons.
 - Roboto Mono and Lexend Deca are self-hosted under the SIL Open Font License; license texts are in `assets/fonts/`.
 - Built with vanilla ES modules, IndexedDB, a hand-written service worker, and zero runtime dependencies.

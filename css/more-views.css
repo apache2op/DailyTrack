@@ -511,3 +511,6 @@
   .about-copy { padding-right: 0; }
   .about-watermark { display: grid; width: 156px; height: 156px; right: -22px; top: auto; bottom: -38px; transform: rotate(-10deg); opacity: .1; }
 }
+
+/* Settings current theme dot swatch size */
+.theme-current-row .theme-current-swatch { width: 48px; height: 18px; }

@@ -1,7 +1,7 @@
 // Today view: the daily check-in home.
 import {
   todayISO, formatDateLong, formatWeekRange, getWeekDates, greetingFor, startOfMonth,
-  formatTimeLabel, timeToMinutes, WEEKDAY_SHORT,
+  formatTimeLabel, formatClock, timeToMinutes, WEEKDAY_SHORT,
 } from '../dates.js';
 import { TIME_GROUPS } from '../templates.js';
 import { isWeeklyFlexible, scheduleLabel } from '../schedule.js';
@@ -279,6 +279,7 @@ export function renderToday({ store, ui }) {
   const now = ui?.now instanceof Date ? ui.now : new Date();
   const settings = store.state.settings;
   const weekStart = settings.weekStart ?? 1;
+  const clockFormat = settings.clockFormat === '12' ? '12' : '24';
   const habits = store.state.habits;
   const entries = store.state.entries;
   const active = store.activeHabits();
@@ -288,7 +289,11 @@ export function renderToday({ store, ui }) {
 
   const head = `<header class="view-head today-head">
     <div class="view-head-copy">
-      <div class="overline">${esc(formatDateLong(today))}</div>
+      <div class="overline today-date">
+        <span>${esc(formatDateLong(today))}</span>
+        <span class="today-date-sep" aria-hidden="true">·</span>
+        <time class="today-clock" data-live-clock datetime="${esc(now.toISOString())}" title="Local time">${esc(formatClock(now, clockFormat))}</time>
+      </div>
       <h1 class="view-title">${esc(greeting)}</h1>
     </div>
     <div class="head-tools">

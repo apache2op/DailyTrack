@@ -125,6 +125,17 @@ export function formatDateShort(iso) {
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(parseISO(iso));
 }
 
+export function formatClock(date = new Date(), format = '24') {
+  const d = date instanceof Date ? date : new Date(date);
+  if (format === '12') {
+    const h24 = d.getHours();
+    const suffix = h24 >= 12 ? 'PM' : 'AM';
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    return `${pad2(h12)}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())} ${suffix}`;
+  }
+  return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+}
+
 export function formatMonthYear(year, monthIndex) {
   return new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }).format(new Date(year, monthIndex, 1, 12));
 }

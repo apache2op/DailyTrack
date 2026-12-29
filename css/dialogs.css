@@ -501,7 +501,8 @@ dialog.modal::backdrop { background: var(--backdrop); }
 .ob-pref-block { margin-top: 14px; }
 .ob-theme-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .ob-theme-tile { min-height: 42px; padding: 7px 8px; font-size: 10.5px; border-radius: 5px; }
-.ob-theme-tile .theme-bubbles { width: 28px; height: 8px; }
+.ob-theme-tile .theme-tile-dots { width: 36px; height: 14px; padding: 0 3px; gap: 1.5px; }
+.ob-theme-tile .theme-tile-dots i { width: 5px; height: 5px; }
 .ob-theme-tile.is-active { box-shadow: inset 0 0 0 2px var(--tile-main); }
 .ob-pref-block .switch-row { padding: 9px 10px; border-radius: 6px; background: var(--sub-alt-color); border: 1px solid var(--border); }
 .ob-foot { padding: 11px 24px 18px; gap: 7px; }
@@ -623,7 +624,8 @@ dialog.modal::backdrop { background: var(--backdrop); }
   .theme-tile { font-size: 10.5px; padding: 7px 8px; min-height: 42px; }
   .theme-tile-wrap .theme-tile { padding-right: 28px; }
   .theme-star { width: 26px; height: 26px; right: 1px; }
-  .theme-tile .theme-bubbles { width: 22px; height: 8px; }
+  .theme-tile .theme-tile-dots { width: 32px; height: 14px; padding: 0 3px; gap: 1.5px; }
+  .theme-tile .theme-tile-dots i { width: 5px; height: 5px; }
   .theme-custom-grid { grid-template-columns: 1fr; }
   .theme-color-row { grid-template-columns: 1fr 34px 96px; }
   .modal-command[open] { padding: 8px 8px 0; }
@@ -732,3 +734,6 @@ dialog.modal.modal-theme-palette[open] { align-items: flex-start; justify-conten
   .tp-list { padding: 6px 8px; }
   .tp-foot { padding-bottom: calc(11px + env(safe-area-inset-bottom)); }
 }
+
+/* Theme picker current dot swatch size */
+.theme-picker-current .theme-current-swatch { width: 48px; height: 18px; }

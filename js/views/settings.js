@@ -7,7 +7,7 @@ import {
 } from '../schedule.js';
 import { getStreaks } from '../stats.js';
 import { APP_VERSION } from '../templates.js';
-import { icon, tileHtml, logoSvg } from '../ui.js';
+import { icon, tileHtml, logoSvg, themeSwatchHtml } from '../ui.js';
 import { notificationsSupported, notificationPermission } from '../reminders.js';
 import { resolveTheme, SORTED_THEMES } from '../theme.js';
 import { themeDisplayName } from '../themes.js';
@@ -65,6 +65,7 @@ export function renderSettings({ store }) {
   const settings = store.state.settings;
   const today = todayISO();
   const weekStart = settings.weekStart ?? 1;
+  const clockFormat = settings.clockFormat === '12' ? '12' : '24';
   const active = store.activeHabits();
   const archived = store.archivedHabits();
   const counts = store.statsSummary();
@@ -95,7 +96,7 @@ export function renderSettings({ store }) {
     ${sectionHead('settings', 'Theme', 'Monkeytype themes, custom colors, or auto light and dark.')}
     <div class="setting-block">
       <div class="theme-current-row">
-        <span class="theme-current-swatch theme-bubbles" style="--bubble-bg:${esc(resolved.colors.bg)};--bubble-main:${esc(resolved.colors.main)};--bubble-sub:${esc(resolved.colors.sub)};--bubble-text:${esc(resolved.colors.text)}" aria-hidden="true"></span>
+        ${themeSwatchHtml(resolved.colors, 'theme-current-swatch')}
         <div class="theme-current-copy">
           <span class="mini-label">current theme</span>
           <b id="settings-theme-name">${esc(themeLabel)}</b>
@@ -131,6 +132,14 @@ export function renderSettings({ store }) {
         <button type="button" class="seg-btn${weekStart === 0 ? ' is-active' : ''}" data-action="set-week-start" data-week-start="0" aria-pressed="${weekStart === 0}">sunday</button>
       </div>
       <p class="setting-hint">${weekStart === 1 ? 'Weeks run Monday to Sunday in Tracker, Today and Insights.' : 'Weeks run Sunday to Saturday in Tracker, Today and Insights.'}</p>
+    </div>
+    <div class="setting-block">
+      <div class="setting-label">Clock format</div>
+      <div class="segmented" role="group" aria-label="Clock format">
+        <button type="button" class="seg-btn${clockFormat === '24' ? ' is-active' : ''}" data-action="set-clock-format" data-clock-format="24" aria-pressed="${clockFormat === '24'}">24-hour</button>
+        <button type="button" class="seg-btn${clockFormat === '12' ? ' is-active' : ''}" data-action="set-clock-format" data-clock-format="12" aria-pressed="${clockFormat === '12'}">12-hour</button>
+      </div>
+      <p class="setting-hint">${clockFormat === '12' ? 'Today clock shows hours with AM / PM, for example 07:23:15 PM.' : 'Today clock uses 24-hour time, for example 19:23:15.'}</p>
     </div>
   </section>`;
 

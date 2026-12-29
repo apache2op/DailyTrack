@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import {
   addDays, startOfWeek, getWeekDates, diffDays, weekdayOf, monthMatrix,
-  formatWeekRange, timeToMinutes, minutesToTime, isValidISODate,
+  formatWeekRange, formatClock, timeToMinutes, minutesToTime, isValidISODate,
 } from '../js/dates.js';
 
 test('dates: local ISO arithmetic crosses month and year boundaries', () => {
@@ -34,6 +34,14 @@ test('dates: month matrix aligns weekday and handles leap years', () => {
   assert.equal(feb.flat().filter(Boolean).length, 29);
   assert.equal(isValidISODate('2026-02-29'), false);
   assert.equal(isValidISODate('2028-02-29'), true);
+});
+
+test('dates: clock formatting uses 24-hour hh:mm:ss', () => {
+  assert.equal(formatClock(new Date(2026, 11, 29, 0, 5, 9)), '00:05:09');
+  assert.equal(formatClock(new Date(2026, 11, 29, 19, 4, 26)), '19:04:26');
+  assert.equal(formatClock(new Date(2026, 11, 29, 19, 4, 26), '12'), '07:04:26 PM');
+  assert.equal(formatClock(new Date(2026, 11, 29, 0, 5, 9), '12'), '12:05:09 AM');
+  assert.equal(formatClock(new Date(2026, 11, 29, 12, 0, 0), '12'), '12:00:00 PM');
 });
 
 test('dates: time helpers', () => {

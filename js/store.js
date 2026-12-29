@@ -25,6 +25,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   customTheme: null,
   favThemes: [],
   weekStart: 1,
+  clockFormat: '24',
   onboardingDone: false,
   notificationsEnabled: false,
   createdAt: null,
@@ -54,6 +55,10 @@ function cleanThemeList(list) {
 
 function normalizeWeekStart(value) {
   return Number(value) === 0 ? 0 : 1;
+}
+
+function normalizeClockFormat(value) {
+  return String(value) === '12' ? '12' : '24';
 }
 
 function cleanText(value, max = 200) {
@@ -120,6 +125,7 @@ export function sanitizeSettings(raw, now = nowISO()) {
   s.customTheme = normalizeCustomTheme(raw.customTheme, s.theme);
   s.favThemes = cleanThemeList(raw.favThemes);
   s.weekStart = normalizeWeekStart(raw.weekStart);
+  s.clockFormat = normalizeClockFormat(raw.clockFormat);
   s.notificationsEnabled = !!raw.notificationsEnabled;
   s.onboardingDone = !!raw.onboardingDone;
   if (typeof raw.createdAt === 'string' && raw.createdAt) s.createdAt = raw.createdAt;
@@ -778,6 +784,7 @@ export class Store {
     if ('customTheme' in patch) next.customTheme = patch.customTheme == null ? null : normalizeCustomTheme(patch.customTheme, next.theme);
     if ('favThemes' in patch) next.favThemes = cleanThemeList(patch.favThemes);
     if ('weekStart' in patch) next.weekStart = normalizeWeekStart(patch.weekStart);
+    if ('clockFormat' in patch) next.clockFormat = normalizeClockFormat(patch.clockFormat);
     if ('notificationsEnabled' in patch) next.notificationsEnabled = !!patch.notificationsEnabled;
     if ('onboardingDone' in patch) next.onboardingDone = !!patch.onboardingDone;
     next.createdAt = current.createdAt || nowISO();
@@ -837,6 +844,7 @@ export class Store {
         customTheme: this.state.settings.customTheme ? deepClone(this.state.settings.customTheme) : null,
         favThemes: [...this.state.settings.favThemes],
         weekStart: this.state.settings.weekStart,
+        clockFormat: this.state.settings.clockFormat,
         notificationsEnabled: this.state.settings.notificationsEnabled,
         onboardingDone: this.state.settings.onboardingDone,
       },

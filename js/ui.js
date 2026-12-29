@@ -16,6 +16,11 @@ export function brandLockup({ href = null, small = false } = {}) {
   return `<span class="brand-lockup${small ? ' brand-lockup--sm' : ''}">${inner}</span>`;
 }
 
+export function themeSwatchHtml(colors, className = '') {
+  const c = colors || {};
+  return `<span class="theme-dots${className ? ` ${className}` : ''}" aria-hidden="true"><i style="background:${esc(c.bg || '#323437')}"></i><i style="background:${esc(c.main || '#e2b714')}"></i><i style="background:${esc(c.sub || '#646669')}"></i><i style="background:${esc(c.text || '#d1d0c5')}"></i></span>`;
+}
+
 export function flameSvg(flameOrTier, { size = 'md', className = '', label = '' } = {}) {
   const tier = typeof flameOrTier === 'string' ? flameOrTier : (flameOrTier?.tier || 'off');
   const lit = tier !== 'off';

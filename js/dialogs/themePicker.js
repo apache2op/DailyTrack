@@ -1,5 +1,5 @@
 import { store } from '../store.js';
-import { openModal, icon, showToast } from '../ui.js';
+import { openModal, icon, showToast, themeSwatchHtml } from '../ui.js';
 import { bindCloseButtons } from './common.js';
 import {
   THEME_MAP, THEME_COLOR_KEYS, themeDisplayName,
@@ -21,10 +21,6 @@ const COLOR_LABELS = {
   colorfulError: 'error (colorful)',
   colorfulErrorExtra: 'extra error (colorful)',
 };
-
-function bubblesHtml(theme) {
-  return `<span class="theme-bubbles" style="--bubble-bg:${esc(theme.bg)};--bubble-main:${esc(theme.main)};--bubble-sub:${esc(theme.sub)};--bubble-text:${esc(theme.text)}" aria-hidden="true"></span>`;
-}
 
 export function openThemePicker() {
   let tab = 'presets';
@@ -84,7 +80,7 @@ export function openThemePicker() {
       <button type="button" class="theme-tile${active ? ' is-active' : ''}" data-theme-pick="${esc(theme.name)}" aria-pressed="${active}" title="${esc(label)}"
         style="${tileStyle}">
         <span class="theme-tile-name">${esc(label)}</span>
-        ${bubblesHtml(theme)}
+        ${themeSwatchHtml(theme, 'theme-tile-dots')}
       </button>
       <button type="button" class="theme-star${fav ? ' is-fav' : ''}" data-theme-fav="${esc(theme.name)}" aria-label="${fav ? 'Remove' : 'Add'} ${esc(label)} ${fav ? 'from' : 'to'} favorites" aria-pressed="${fav}">${icon('star')}</button>
     </div>`;
@@ -147,7 +143,7 @@ export function openThemePicker() {
       : '';
     return `<div class="theme-picker-body">
       <div class="theme-picker-current">
-        <span class="theme-current-swatch">${bubblesHtml(customActive ? resolveTheme(s).colors : (THEME_MAP.get(active) || SORTED_THEMES[0]))}</span>
+        ${themeSwatchHtml(customActive ? resolveTheme(s).colors : (THEME_MAP.get(active) || SORTED_THEMES[0]), 'theme-current-swatch')}
         <span class="theme-current-copy"><span class="mini-label">current theme</span><b id="theme-current-name">${esc(activeLabel)}</b></span>
         <div class="theme-tabs" role="tablist" aria-label="Theme source">
           <button type="button" role="tab" class="seg-btn${tab === 'presets' ? ' is-active' : ''}" data-theme-tab="presets" aria-selected="${tab === 'presets'}">presets</button>
@@ -325,10 +321,6 @@ export function openThemePicker() {
   });
 }
 
-function paletteSwatchHtml(theme) {
-  return `<span class="tp-swatch" aria-hidden="true"><i style="background:${esc(theme.bg)}"></i><i style="background:${esc(theme.main)}"></i><i style="background:${esc(theme.sub)}"></i><i style="background:${esc(theme.text)}"></i></span>`;
-}
-
 // Compact Monkeytype-style theme window: search, favorites, hover preview.
 export function openThemePalette() {
   const themes = [...THEME_MAP.values()].sort((a, b) => themeDisplayName(a.name).localeCompare(themeDisplayName(b.name)));
@@ -354,7 +346,7 @@ export function openThemePalette() {
       <button type="button" class="tp-pick" data-theme-choose="${esc(theme.name)}" tabindex="-1" aria-label="Apply ${esc(label)} theme"${active ? ' aria-current="true"' : ''}>
         <span class="tp-check" aria-hidden="true">${active ? icon('check') : ''}</span>
         <span class="tp-name">${esc(label)}</span>
-        ${paletteSwatchHtml(theme)}
+        ${themeSwatchHtml(theme, 'tp-swatch')}
       </button>
       <button type="button" class="tp-star${fav ? ' is-fav' : ''}" data-theme-palette-fav="${esc(theme.name)}" tabindex="-1" aria-label="${fav ? 'Remove' : 'Add'} ${esc(label)} ${fav ? 'from' : 'to'} favorites" aria-pressed="${fav}">${icon('star')}</button>
     </div>`;
