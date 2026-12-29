@@ -1,5 +1,5 @@
 /* DailyTrack v3 service worker, app shell + offline support. */
-const VERSION = 'dailytrack-v3.1.0';
+const VERSION = 'dailytrack-v3.1.1';
 
 const APP_SHELL = [
   './',
@@ -103,8 +103,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets: stale-while-revalidate (fast, offline-friendly).
-  const update = fetch(request)
+  // Static assets: network first so deploys update immediately, cache fallback offline.
+  const network = fetch(request)
     .then(async (response) => {
       if (response && response.ok) {
         const cache = await caches.open(VERSION);
@@ -113,9 +113,8 @@ self.addEventListener('fetch', (event) => {
       return response;
     })
     .catch(() => null);
-  event.waitUntil(update.then(() => undefined).catch(() => undefined));
   event.respondWith(
-    caches.match(request).then((cached) => cached || update.then((fresh) => fresh || Response.error())),
+    network.then((fresh) => fresh || caches.match(request).then((cached) => cached || Response.error())),
   );
 });
 

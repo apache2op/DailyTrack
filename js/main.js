@@ -116,8 +116,16 @@ function renderFatal(err) {
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return;
+    reloading = true;
+    window.location.reload();
+  });
   const register = () => {
-    navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('Service worker registration failed', err));
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .catch((err) => console.warn('Service worker registration failed', err));
   };
   if (document.readyState === 'complete') register();
   else window.addEventListener('load', register, { once: true });
