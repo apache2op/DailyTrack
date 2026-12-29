@@ -1,4 +1,4 @@
-# DailyTrack v3.2: Small habits, daily glow
+# DailyTrack: Small habits, daily glow
 
 A local-first habit tracker PWA for desktop and mobile. Current release: v3.2.0.
 
@@ -243,8 +243,8 @@ DailyTrack/
 
 ## Credits and license
 
-- Website and code: apache2op. MIT License. See [LICENSE](LICENSE).
-- Design inspired by Monkeytype (monkeytypegame/monkeytype), including its landing-style layout, theme system and tab icon. Theme names and palettes are adapted from Monkeytype under GPL-3.0. The Kuromi theme is a custom DailyTrack palette inspired by Sanrio's Kuromi; Sanrio characters are the property of Sanrio.
+- Website and code: [apache2op](https://github.com/apache2op). MIT License. See [LICENSE](LICENSE).
+- Design inspired by [Monkeytype](https://monkeytype.com/), including its landing-style layout, theme system and tab icon. Theme names and palettes are adapted from [Monkeytype](https://github.com/monkeytypegame/monkeytype) under GPL-3.0. 
 - DailyTrack "dt" keycap logo: `icons/logo.svg` (favicon), `icons/logo-mono.svg` (monochrome source mark), `icons/badge-96.png` (notification badge) and generated PNG app icons.
 - Roboto Mono and Lexend Deca are self-hosted under the SIL Open Font License; license texts are in `assets/fonts/`.
 - Built with vanilla ES modules, IndexedDB, a hand-written service worker, and zero runtime dependencies.
