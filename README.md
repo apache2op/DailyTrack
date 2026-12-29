@@ -1,12 +1,64 @@
-# DailyTrack v3: Small habits, daily glow
+# DailyTrack v3.2: Small habits, daily glow
 
-A local-first habit tracker PWA for desktop and mobile.
+A local-first habit tracker PWA for desktop and mobile. Current release: v3.2.0.
 
 Created by apache2op. Design inspired by Monkeytype.
 
 No account, no cloud, no noise. Your habits, notes and settings stay in your browser on your device, and the app keeps working offline once loaded.
 
 v3 rebuilds the app around a Today-first check-in, fair streak rules and a living flame. It stays a zero-build static PWA you can host on GitHub Pages.
+
+## Preview
+
+| Desktop | Mobile |
+| --- | --- |
+| <img src="docs/screenshots/dailytrack-desktop.png" alt="DailyTrack desktop Today view with habits, streak flame, weekly strip and daily reflection" width="760"> | <img src="docs/screenshots/dailytrack-mobile.png" alt="DailyTrack mobile Today view with bottom navigation and floating add button" width="230"> |
+
+The screenshots show the default `serika dark` theme. Every part of the interface recolors with the active theme, including icons, accent lines, the flame, heatmaps and the browser tab icon.
+
+## How to use DailyTrack
+
+### 1. Open the app
+- Visit the deployed app or run it locally with `npm start`.
+- On first launch, finish the short onboarding: enter your name (optional), pick a few starter habits, choose a theme, pick the first day of your week and optionally enable browser nudges.
+- You can skip onboarding and add everything later. This is a local-first app: no account, no cloud and no tracking.
+
+### 2. Check in on Today
+- Today lists only the habits due today, grouped by Morning, Afternoon, Evening and Anytime.
+- Tap the check button on a habit to mark it done. For count or duration habits, use the circular button to add steps or start the timer inside the day sheet.
+- Use the leaf button to skip a day as a rest day when you need it. Rest days never break your streak.
+- Click or tap a habit row to open the day sheet: change status, log a minimum day, adjust the value, add a timer, or write a note for that day.
+- Use the Undo action in the toast after any change, including check-ins, skips, archive, restore and delete.
+- Add a short reflection in "A line for today" with optional mood and energy. It stays on this device.
+
+### 3. Create and manage habits
+- Add a habit from the "new habit" button on desktop, the floating `+` button on phones and tablets, the `N` shortcut, or Settings > Habits.
+- Choose an icon, habit type (yes/no, count or duration), target, optional minimum, schedule (every day, specific weekdays, N times per week, or every N days), time of day and optional reminder.
+- In Settings > Habits you can edit, reorder, pause, archive or delete habits. Archived habits keep their history and notes and can be restored.
+- A minimum day is a smaller version of a habit (for example 4 of 8 glasses) that still keeps the flame alive.
+
+### 4. Review progress
+- **Tracker:** use Week or Month view to see your check-ins in a calendar grid. Click or tap an open day to log it, backfill a past day, skip it as a rest day or add a note.
+- **Insights:** read your weekly review, eight-week rhythm, weekday pattern, yearly heatmap, mood comparison and per-habit cards. Use "Recap card" to save a weekly PNG locally.
+- **Journal:** search and filter reflections, mood and habit notes. Edit a reflection or open the related habit day from the list.
+- **Habit page:** open any habit to see its flame stage, current and best streak, consistency stats, yearly heatmap and notes timeline.
+
+### 5. Change the theme
+- Click the theme button in the desktop footer (palette icon + theme name) or press `T` to open the compact Monkeytype-style theme window.
+- Hover a theme to preview it live across the page. Move away or press `Esc` to restore the active theme. Click a row or press `Enter` to apply it.
+- Use the search field to filter themes, the star to add or remove favorites, and `Up`/`Down` arrow keys to preview themes from the keyboard.
+- Go to Settings > Change theme for the full preset grid, random theme picker and custom 10-color palette editor. Enable auto switch theme to follow your device's light or dark preference.
+
+### 6. Use it on phone and tablet
+- The mobile and tablet layout uses a compact top bar and a five-item bottom navigation: Today, Tracker, Insights, Journal and Settings.
+- On Today, the floating square `+` button sits above the bottom navigation on the right to add a habit quickly.
+- The desktop footer is hidden on mobile and tablet to keep the bottom navigation clean.
+- Install DailyTrack to your home screen from your browser menu for a full-screen, offline-ready app.
+
+### 7. Keep your data safe
+- Everything stays in IndexedDB in this browser on this device. Clearing site data removes your habits.
+- Go to Settings > Your data, your device to export a JSON backup, export CSV for spreadsheets, or import a backup on another device.
+- After the first online load, the service worker caches the app so check-ins, notes and reflections continue to work offline.
 
 ## What v3 includes
 
@@ -76,7 +128,7 @@ How streaks are counted:
 - The browser tab favicon is regenerated as an inline SVG in the active theme's background and accent colors on every theme change, like Monkeytype's tab icon.
 - Applied palettes are contrast-checked: low-contrast text, sub and error colors are lifted just enough to meet WCAG AA while keeping the theme identity.
 - New DailyTrack "dt" keycap logo, with a theme-colored SVG mark, a monochrome mask icon and generated PNG app icons; the flame was redrawn as a fat, minimal three-layer teardrop.
-- Skippable three-step onboarding: name, starter-habit templates, quick theme picker, week start and optional browser nudges.
+- Skippable three-step onboarding: name, starter-habit templates, quick theme tiles, week start and optional browser nudges.
 - Semantic buttons, ARIA labels, focus restoration, keyboard shortcuts, reduced-motion support, safe-area padding, 16px mobile inputs and 44px touch controls.
 - The app is usable on 320px-wide phones, tablets and large desktops.
 
@@ -102,7 +154,7 @@ How streaks are counted:
 - Mobile and tablet: compact header plus a five-item bottom navigation (Today, Tracker, Insights, Journal, Settings); on Today a floating square plus button sits bottom-right above the navigation bar to add a new habit.
 - Footer (desktop only): local status, privacy and data links on the left; theme button with palette icon and theme name, plus version number on the right. Hidden on phones and tablets to keep the bottom navigation clean.
 - Command palette with Ctrl/Cmd + K or /, searching pages, habits and actions.
-- Keyboard shortcuts: N for a new habit, D for the daily note, T for the theme picker, 1-5 to switch views, Ctrl/Cmd + K for the command palette.
+- Keyboard shortcuts: N for a new habit, D for the daily note, T for the theme window, 1-5 to switch views, Ctrl/Cmd + K for the command palette.
 - PWA manifest shortcuts for Today, New habit, Themes, Insights and Journal, plus an optional app badge with habits remaining today where the Badging API is supported.
 - Daily-note autosave status, an offline indicator in the desktop footer, and undo toasts for check-ins, skips, archive/restore, pause/resume and deletes.
 
@@ -170,7 +222,7 @@ DailyTrack/
 │   ├── exporters.js / recap.js CSV/JSON naming + local recap PNG
 │   ├── downloads.js            backup download helpers
 │   ├── views/                  today, tracker, habit, insights, journal, settings
-│   └── dialogs/                habit form, day sheet, daily note, onboarding, command palette, theme picker, confirm
+│   └── dialogs/                habit form, day sheet, daily note, onboarding, command palette, theme window, theme picker, confirm
 ├── scripts/serve.mjs           tiny zero-dependency local server
 └── tests/                      Node tests for pure logic
 ```
