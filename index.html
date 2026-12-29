@@ -5,32 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>DailyTrack: Small habits, daily glow</title>
   <meta name="description" content="DailyTrack is a local-first habit tracker. Track daily habits, keep fair streaks, write reflections and see patterns. Your data stays in this browser and the app works offline. No account needed.">
-  <meta name="theme-color" content="#F8F3EB">
+  <meta name="theme-color" content="#323437">
   <meta name="color-scheme" content="light dark">
   <meta name="application-name" content="DailyTrack">
+  <meta name="author" content="apache2op">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="DailyTrack">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/svg+xml" href="./icons/logo-tile.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="./icons/32.png">
-  <link rel="icon" type="image/png" sizes="18x18" href="./icons/18.png">
-  <link rel="mask-icon" href="./icons/logo-mark-mono.svg" color="#B85520">
+  <link id="favicon" rel="icon" type="image/svg+xml" href="./icons/logo.svg">
+  <link rel="mask-icon" href="./icons/logo-mono.svg" color="#e2b714">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/180.png">
-  <link rel="preload" href="./assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/roboto-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/lexend-deca.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    // Set the theme before first paint to avoid a flash of the wrong palette.
+    // Paint the cached Monkeytype palette before CSS loads to avoid a theme flash.
     (function () {
       try {
-        var pref = localStorage.getItem('dt.theme') || 'system';
-        var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         var root = document.documentElement;
-        root.dataset.theme = dark ? 'dark' : 'light';
-        root.style.colorScheme = dark ? 'dark' : 'light';
+        var dark = { bg: '#323437', main: '#e2b714', caret: '#e2b714', sub: '#646669', subAlt: '#2c2e31', text: '#d1d0c5', error: '#ca4754', errorExtra: '#7e2a33', colorfulError: '#ca4754', colorfulErrorExtra: '#7e2a33' };
+        var light = { bg: '#e1e1e3', main: '#e2b714', caret: '#e2b714', sub: '#aaaeb3', subAlt: '#d1d3d8', text: '#323437', error: '#da3333', errorExtra: '#791717', colorfulError: '#da3333', colorfulErrorExtra: '#791717' };
+        var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var colors = systemDark ? dark : light;
+        var raw = localStorage.getItem('dt.theme');
+        if (raw) {
+          try {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.bg === 'string') colors = parsed;
+          } catch (parseErr) {
+            if (raw === 'dark') colors = dark;
+            else if (raw === 'light') colors = light;
+            else if (raw === 'system') colors = systemDark ? dark : light;
+          }
+        }
+        var vars = { bg: '--bg-color', main: '--main-color', caret: '--caret-color', sub: '--sub-color', subAlt: '--sub-alt-color', text: '--text-color', error: '--error-color', errorExtra: '--error-extra-color', colorfulError: '--colorful-error-color', colorfulErrorExtra: '--colorful-error-extra-color' };
+        for (var key in vars) if (colors[key]) root.style.setProperty(vars[key], colors[key]);
+        if (colors.accentOnBg) root.style.setProperty('--accent-on-bg', colors.accentOnBg);
+        if (colors.mainContrast) root.style.setProperty('--main-contrast', colors.mainContrast);
+        if (colors.errorContrast) root.style.setProperty('--error-contrast', colors.errorContrast);
+        var m = String(colors.bg || '').replace('#', '');
+        if (m.length === 3) m = m.split('').map(function (c) { return c + c; }).join('');
+        var rgb = [0, 2, 4].map(function (i) { var x = parseInt(m.slice(i, i + 2), 16) / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+        var lum = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+        var isLight = lum > 0.45;
+        root.dataset.theme = isLight ? 'light' : 'dark';
+        root.style.colorScheme = isLight ? 'light' : 'dark';
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#141210' : '#F8F3EB');
+        if (meta) meta.setAttribute('content', colors.bg || '#323437');
       } catch (e) { /* private mode / storage blocked */ }
     })();
   </script>
@@ -44,11 +66,11 @@
     <div class="boot-screen" role="status" aria-live="polite">
       <div class="boot-card">
         <div class="boot-logo" aria-hidden="true">
-          <svg viewBox="0 0 200 220" aria-hidden="true"><use href="#mascot"></use></svg>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-dt"></use></svg>
         </div>
         <div>
-          <b>DailyTrack</b><br>
-          <span>Warming the flame…</span>
+          <b>dailytrack</b><br>
+          <span>loading local data…</span>
         </div>
         <div class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>

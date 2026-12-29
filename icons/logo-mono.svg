@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DailyTrack">
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19Q5 5 19 5h26q14 0 14 14v26q0 14-14 14H19Q5 59 5 45Z" stroke-width="4.6"/>
+    <path d="M28.4 19.6v25.8" stroke-width="5.2"/>
+    <circle cx="20.4" cy="37.5" r="8.1" stroke-width="5.2"/>
+    <path d="M40.4 19.6v18.8a6.3 6.3 0 0 0 6.3 6.3h2.6" stroke-width="5.2"/>
+    <path d="M35.4 29h14.2" stroke-width="5.2"/>
+  </g>
+</svg>

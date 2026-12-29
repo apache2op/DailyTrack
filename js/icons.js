@@ -65,33 +65,18 @@ export const ICON_SPRITE = `
   <symbol id="i-xCircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></symbol>
   <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c0-4 2.8-6.8 7-7 0 4.2-2.8 7-7 7zM12 15c0-3.2-2.2-5.5-5.8-5.8 0 3.4 2.3 5.8 5.8 5.8z"/></symbol>
-  <defs>
-    <linearGradient id="mascotFlame" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF09A"/><stop offset="38%" stop-color="#FFC64D"/>
-      <stop offset="76%" stop-color="#FF8B25"/><stop offset="100%" stop-color="#F46A12"/>
-    </linearGradient>
-    <linearGradient id="mascotBody" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#FFFCF4"/><stop offset="62%" stop-color="#FFF6E6"/><stop offset="100%" stop-color="#F3D8B7"/>
-    </linearGradient>
-    <g id="mascot">
-      <path d="M102 102c0-9 3-15 7-21" fill="none" stroke="#2A211B" stroke-width="6" stroke-linecap="round"/>
-      <path d="M105 15c15 21 33 35 29 63-3 21-18 33-34 33-19 0-33-13-33-33 0-17 10-27 17-45 3 12 8 18 12 22-1-15 2-28 9-40z" fill="url(#mascotFlame)" stroke="#2A211B" stroke-width="6.5" stroke-linejoin="round"/>
-      <path d="M101 62c8 12 15 19 12 31-2 9-12 11-19 5-7-6-2-17 2-23 2 5 4 6 6 1-1-6-1-10-1-14z" fill="#FFEE9C"/>
-      <path d="M51 106c0-7 6-11 15-10 10 2 20-1 31-2 13-1 25 2 36 1 9-1 17 3 17 11l1 73c0 21-21 31-51 31s-49-10-49-31z" fill="url(#mascotBody)" stroke="#2A211B" stroke-width="6.5" stroke-linejoin="round"/>
-      <path d="M51 108c15 9 31 6 45 2 15 4 33 10 53 0" fill="none" stroke="#2A211B" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M74 112c1 14 9 15 11 3" fill="#FFF8EA" stroke="#2A211B" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
-      <ellipse cx="84" cy="156" rx="6.4" ry="8.4" fill="#2A211B"/><ellipse cx="117" cy="156" rx="6.4" ry="8.4" fill="#2A211B"/>
-      <circle cx="86.3" cy="152.8" r="2.1" fill="#fff"/><circle cx="119.3" cy="152.8" r="2.1" fill="#fff"/>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17h1.1a2 2 0 0 0 1.8-2.9c-.3-.6-.9-.9-1.2-1.4-.4-.7.1-1.6.9-1.6h1.6a4.2 4.2 0 0 0 4.3-4.2C20.5 6.8 16.6 3.5 12 3.5z"/><circle cx="7.7" cy="12" r="1"/><circle cx="9.6" cy="7.8" r="1"/><circle cx="14" cy="7.1" r="1"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="logo-dt" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 19Q5 5 19 5h26q14 0 14 14v26q0 14-14 14H19Q5 59 5 45Z" stroke-width="4.6"/>
+      <path d="M28.4 19.6v25.8" stroke-width="5.2"/>
+      <circle cx="20.4" cy="37.5" r="8.1" stroke-width="5.2"/>
+      <path d="M40.4 19.6v18.8a6.3 6.3 0 0 0 6.3 6.3h2.6" stroke-width="5.2"/>
+      <path d="M35.4 29h14.2" stroke-width="5.2"/>
     </g>
-    <g id="mascotMono" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M105 15c15 21 33 35 29 63-3 21-18 33-34 33-19 0-33-13-33-33 0-17 10-27 17-45 3 12 8 18 12 22-1-15 2-28 9-40z" stroke-width="7"/>
-      <path d="M101 62c8 12 15 19 12 31-2 9-12 11-19 5-7-6-2-17 2-23 2 5 4 6 6 1-1-6-1-10-1-14z" stroke-width="4.5"/>
-      <path d="M51 106c0-7 6-11 15-10 10 2 20-1 31-2 13-1 25 2 36 1 9-1 17 3 17 11l1 73c0 21-21 31-51 31s-49-10-49-31z" stroke-width="7"/>
-      <path d="M51 108c15 9 31 6 45 2 15 4 33 10 53 0" stroke-width="6"/>
-      <path d="M74 112c1 14 9 15 11 3" stroke-width="6"/>
-      <ellipse cx="84" cy="156" rx="6.4" ry="8.4" fill="currentColor" stroke="none"/><ellipse cx="117" cy="156" rx="6.4" ry="8.4" fill="currentColor" stroke="none"/>
-    </g>
-  </defs>
+  </symbol>
 </svg>`;
 
 const FALLBACK = 'target';

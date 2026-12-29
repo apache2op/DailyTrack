@@ -22,7 +22,8 @@ test('dates: week starts Monday or Sunday based on setting', () => {
   assert.deepEqual(getWeekDates('2026-12-29', 1), [
     '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03',
   ]);
-  assert.equal(formatWeekRange('2026-12-29', 1), '28 Dec – 3 Jan 2027');
+  assert.equal(formatWeekRange('2026-12-29', 1), '28 Dec 2026 – 3 Jan 2027');
+  assert.equal(formatWeekRange('2026-12-02', 1), '30 Nov – 6 Dec');
 });
 
 test('dates: month matrix aligns weekday and handles leap years', () => {

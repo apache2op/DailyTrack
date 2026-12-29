@@ -1,12 +1,13 @@
 import { store } from '../store.js';
 import { STARTER_TEMPLATES, timeGroup } from '../templates.js';
 import { scheduleLabel } from '../schedule.js';
-import { openModal, icon, showToast, mascotSvg, tileHtml } from '../ui.js';
-import { applyTheme } from '../theme.js';
+import { openModal, icon, showToast, logoSvg, tileHtml } from '../ui.js';
+import { applyTheme, normalizeThemeName, ensureContrast } from '../theme.js';
+import { THEME_MAP, themeDisplayName } from '../themes.js';
 import { enableNotifications, notificationsSupported } from '../reminders.js';
 import { esc } from '../util.js';
 
-const THEME_COPY = { system: 'System', light: 'Light', dark: 'Dark' };
+const QUICK_THEMES = ['serika_dark', 'serika', 'dracula', 'nord', 'catppuccin', 'gruvbox_dark', 'rose_pine', 'aether'];
 
 export function openOnboarding() {
   const settings = store.state.settings;
@@ -14,21 +15,19 @@ export function openOnboarding() {
   let busy = false;
   let modalApi = null;
   let draftName = settings.name || '';
-  const draftTheme = settings.theme || 'system';
   const draftWeekStart = settings.weekStart ?? 1;
   let selected = new Set(['read', 'water', 'walk']);
-  let draftThemeValue = draftTheme;
+  let draftThemeValue = normalizeThemeName(settings.theme || settings.themeDark || 'serika_dark');
   let draftWeekValue = draftWeekStart;
   let draftNotifications = false;
   const supported = notificationsSupported();
 
   const aside = `<aside class="ob-aside">
     <div class="ob-brand">
-      <div class="brandmark"><span class="brandmark-mascot">${mascotSvg()}</span></div>
-      <b>DailyTrack</b>
+      <span class="brand-lockup brand-lockup--sm">${logoSvg()}<span class="brand-word">dailytrack</span></span>
     </div>
     <div class="ob-mascot-wrap">
-      <div class="ob-mascot">${mascotSvg()}</div>
+      <div class="ob-mascot">${logoSvg()}</div>
     </div>
     <div class="ob-aside-copy">
       <div class="mini-label">Small habits, daily glow</div>
@@ -75,10 +74,12 @@ export function openOnboarding() {
   }
 
   function themePreview(name) {
-    const label = THEME_COPY[name];
-    return `<button type="button" class="ob-theme-card${draftThemeValue === name ? ' is-active' : ''}" data-ob="theme" data-value="${name}" aria-pressed="${draftThemeValue === name}">
-      <span class="ob-theme-preview ob-theme-preview--${name}"><i></i><i></i><i></i></span>
-      <span>${label}</span>
+    const t = THEME_MAP.get(name) || THEME_MAP.get('serika_dark');
+    const active = draftThemeValue === name;
+    return `<button type="button" class="theme-tile ob-theme-tile${active ? ' is-active' : ''}" data-ob="theme" data-value="${esc(name)}" aria-pressed="${active}"
+      style="--tile-bg:${esc(t.bg)};--tile-main:${esc(t.main)};--tile-sub:${esc(t.sub)};--tile-text:${esc(ensureContrast(t.text, t.bg, 4.5))};--tile-sub-alt:${esc(t.subAlt)}">
+      <span class="theme-tile-name">${esc(themeDisplayName(name))}</span>
+      <span class="theme-bubbles" style="--bubble-bg:${esc(t.bg)};--bubble-main:${esc(t.main)};--bubble-sub:${esc(t.sub)};--bubble-text:${esc(t.text)}" aria-hidden="true"></span>
     </button>`;
   }
 
@@ -89,8 +90,9 @@ export function openOnboarding() {
       <div class="ob-pref-block">
         <div class="field-label">Theme</div>
         <div class="ob-theme-grid" role="group" aria-label="Theme">
-          ${themePreview('system')}${themePreview('light')}${themePreview('dark')}
+          ${QUICK_THEMES.map(themePreview).join('')}
         </div>
+        <p class="field-hint">${QUICK_THEMES.length} starter themes here. Browse all ${THEME_MAP.size} themes in the picker after setup.</p>
       </div>
       <div class="ob-pref-block">
         <div class="field-label">Week starts on</div>
@@ -180,7 +182,7 @@ export function openOnboarding() {
         notificationsEnabled: notificationsGranted,
         templateIds: [...selected],
       });
-      applyTheme(draftThemeValue, { cache: true });
+      applyTheme(store.state.settings, { cache: true });
       modalApi?.close('finish');
       if (location.hash !== '#/today') location.hash = '#/today';
       const n = result.habits.length;
@@ -201,7 +203,7 @@ export function openOnboarding() {
     if (busy) return;
     setBusy(true);
     try {
-      applyTheme(settings.theme, { cache: true });
+      applyTheme(store.state.settings, { cache: true });
       await store.updateSettings({ onboardingDone: true });
       modalApi?.close('skip');
       if (location.hash !== '#/today') location.hash = '#/today';
@@ -262,9 +264,9 @@ export function openOnboarding() {
         } else if (action === 'skip') {
           await skip();
         } else if (action === 'theme') {
-          draftThemeValue = btn.dataset.value;
+          draftThemeValue = normalizeThemeName(btn.dataset.value);
           draftNotifications = !!root.querySelector('#ob-notify')?.checked;
-          applyTheme(draftThemeValue, { cache: false });
+          applyTheme({ theme: draftThemeValue, autoSwitchTheme: false }, { cache: false });
           render();
         } else if (action === 'weekstart') {
           draftWeekValue = Number(btn.dataset.value);
@@ -276,7 +278,7 @@ export function openOnboarding() {
     },
     onClose(reason) {
       if (reason !== 'finish' && reason !== 'skip') {
-        applyTheme(store.state.settings.theme, { cache: false });
+        applyTheme(store.state.settings, { cache: false });
       }
     },
   });

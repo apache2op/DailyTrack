@@ -7,8 +7,10 @@ import {
 } from '../schedule.js';
 import { getStreaks } from '../stats.js';
 import { APP_VERSION } from '../templates.js';
-import { icon, tileHtml, mascotSvg } from '../ui.js';
+import { icon, tileHtml, logoSvg } from '../ui.js';
 import { notificationsSupported, notificationPermission } from '../reminders.js';
+import { resolveTheme, SORTED_THEMES } from '../theme.js';
+import { themeDisplayName } from '../themes.js';
 import { esc, formatNum } from '../util.js';
 
 function sectionHead(iconName, title, sub = '') {
@@ -20,12 +22,8 @@ function sectionHead(iconName, title, sub = '') {
   </div>`;
 }
 
-function themeOption(id, label, iconName, currentTheme) {
-  const active = currentTheme === id;
-  return `<button type="button" class="theme-option${active ? ' is-active' : ''}" data-action="set-theme" data-theme-value="${id}" aria-pressed="${active}">
-    <span class="theme-swatch theme-swatch--${id}">${icon(iconName)}</span>
-    <span>${esc(label)}</span>
-  </button>`;
+function themeOptionsHtml(selected) {
+  return SORTED_THEMES.map((t) => `<option value="${esc(t.name)}"${t.name === selected ? ' selected' : ''}>${esc(themeDisplayName(t.name))}</option>`).join('');
 }
 
 function manageRow(habit, store, { today, weekStart, archived, index, total }) {
@@ -91,21 +89,46 @@ export function renderSettings({ store }) {
     </form>
   </section>`;
 
-  const appearance = `<section class="card settings-card">
-    ${sectionHead('sun', 'Appearance', 'Light, dark, or follow your device. Your eyes decide.')}
+  const resolved = resolveTheme(settings);
+  const themeLabel = resolved.name === 'custom' ? 'custom theme' : themeDisplayName(resolved.name);
+  const appearance = `<section class="card settings-card settings-appearance">
+    ${sectionHead('settings', 'Theme', 'Monkeytype themes, custom colors, or auto light and dark.')}
     <div class="setting-block">
-      <div class="setting-label">Theme</div>
-      <div class="theme-options" role="group" aria-label="Theme">
-        ${themeOption('system', 'System', 'settings', settings.theme)}
-        ${themeOption('light', 'Light', 'sun', settings.theme)}
-        ${themeOption('dark', 'Dark', 'moon', settings.theme)}
+      <div class="theme-current-row">
+        <span class="theme-current-swatch theme-bubbles" style="--bubble-bg:${esc(resolved.colors.bg)};--bubble-main:${esc(resolved.colors.main)};--bubble-sub:${esc(resolved.colors.sub)};--bubble-text:${esc(resolved.colors.text)}" aria-hidden="true"></span>
+        <div class="theme-current-copy">
+          <span class="mini-label">current theme</span>
+          <b id="settings-theme-name">${esc(themeLabel)}</b>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" data-action="open-theme-picker">${icon('star')} change theme</button>
       </div>
+      <p class="setting-hint">${SORTED_THEMES.length} presets, favorites, random selection and a full custom palette editor.</p>
+    </div>
+    <div class="setting-block">
+      <div class="switch-row">
+        <div class="switch-copy">
+          <b>auto switch theme</b>
+          <span>Follow your device: use a light theme or a dark theme automatically.</span>
+        </div>
+        <label class="switch" title="Auto switch theme">
+          <input type="checkbox" id="auto-switch-theme" ${settings.autoSwitchTheme ? 'checked' : ''} aria-label="Auto switch theme">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+      </div>
+      ${settings.autoSwitchTheme ? `<div class="theme-auto-grid">
+        <label class="theme-auto-field" for="theme-light-select"><span>light theme</span>
+          <select id="theme-light-select" class="theme-select">${themeOptionsHtml(settings.themeLight)}</select>
+        </label>
+        <label class="theme-auto-field" for="theme-dark-select"><span>dark theme</span>
+          <select id="theme-dark-select" class="theme-select">${themeOptionsHtml(settings.themeDark)}</select>
+        </label>
+      </div>` : ''}
     </div>
     <div class="setting-block">
       <div class="setting-label">Week starts on</div>
       <div class="segmented" role="group" aria-label="First day of week">
-        <button type="button" class="seg-btn${weekStart === 1 ? ' is-active' : ''}" data-action="set-week-start" data-week-start="1" aria-pressed="${weekStart === 1}">Monday</button>
-        <button type="button" class="seg-btn${weekStart === 0 ? ' is-active' : ''}" data-action="set-week-start" data-week-start="0" aria-pressed="${weekStart === 0}">Sunday</button>
+        <button type="button" class="seg-btn${weekStart === 1 ? ' is-active' : ''}" data-action="set-week-start" data-week-start="1" aria-pressed="${weekStart === 1}">monday</button>
+        <button type="button" class="seg-btn${weekStart === 0 ? ' is-active' : ''}" data-action="set-week-start" data-week-start="0" aria-pressed="${weekStart === 0}">sunday</button>
       </div>
       <p class="setting-hint">${weekStart === 1 ? 'Weeks run Monday to Sunday in Tracker, Today and Insights.' : 'Weeks run Sunday to Saturday in Tracker, Today and Insights.'}</p>
     </div>
@@ -173,27 +196,28 @@ export function renderSettings({ store }) {
   </section>`;
 
   const about = `<section class="card settings-card settings-about">
-    <div class="about-art">${mascotSvg()}</div>
     <div class="about-copy">
       <div class="about-brandline">
-        <span class="brandmark brandmark--glass about-brandmark"><span class="brandmark-mascot">${mascotSvg()}</span></span>
-        <span class="mini-label">DailyTrack v${esc(APP_VERSION)}</span>
+        <span class="brand-lockup brand-lockup--sm">${logoSvg()}<span class="brand-word">dailytrack</span></span>
+        <span class="mini-label">v${esc(APP_VERSION)}</span>
       </div>
       <h2>Small habits, daily glow.</h2>
       <p>A local-first habit tracker that works offline on your computer and phone. No account, no ads and no tracking.</p>
+      <p class="about-credit">Created by apache2op. Design inspired by Monkeytype.</p>
       <div class="about-tags">
         <span>${icon('shield')} Private</span>
         <span>${icon('cloud')} Offline-ready</span>
         <span>${icon('heart')} Open source</span>
       </div>
     </div>
+    <span class="about-watermark" aria-hidden="true">${logoSvg()}</span>
   </section>`;
 
   return `<div class="view settings-view">
     <header class="view-head">
       <div class="view-head-copy">
         <div class="overline">Make DailyTrack yours</div>
-        <h1 class="view-title">Settings</h1>
+        <h1 class="view-title">settings</h1>
       </div>
     </header>
     <div class="settings-grid">

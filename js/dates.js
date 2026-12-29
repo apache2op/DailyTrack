@@ -140,8 +140,8 @@ export function formatWeekRange(anchorISO, weekStart = 1) {
   const sameMonth = from.slice(0, 7) === to.slice(0, 7);
   const sameYear = from.slice(0, 4) === to.slice(0, 4);
   if (sameMonth) return `${Number(from.slice(8, 10))}–${Number(to.slice(8, 10))} ${formatMonthShort(Number(from.slice(0, 4)), Number(from.slice(5, 7)) - 1)}`;
-  const fromLabel = formatDateShort(from);
-  const toLabel = sameYear ? formatDateShort(to) : `${Number(to.slice(8, 10))} ${formatMonthShort(Number(to.slice(0, 4)), Number(to.slice(5, 7)) - 1)} ${to.slice(0, 4)}`;
+  const fromLabel = sameYear ? formatDateShort(from) : `${formatDateShort(from)} ${from.slice(0, 4)}`;
+  const toLabel = sameYear ? formatDateShort(to) : `${formatDateShort(to)} ${to.slice(0, 4)}`;
   return `${fromLabel} – ${toLabel}`;
 }
 

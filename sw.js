@@ -1,5 +1,5 @@
 /* DailyTrack v3 service worker, app shell + offline support. */
-const VERSION = 'dailytrack-v3.1.1';
+const VERSION = 'dailytrack-v3.2.0';
 
 const APP_SHELL = [
   './',
@@ -9,13 +9,14 @@ const APP_SHELL = [
   './css/views.css',
   './css/more-views.css',
   './css/dialogs.css',
-  './assets/fonts/manrope.woff2',
-  './assets/fonts/newsreader.woff2',
-  './assets/fonts/OFL-Manrope.txt',
-  './assets/fonts/OFL-Newsreader.txt',
-  './icons/logo-tile.svg',
-  './icons/logo-mark.svg',
-  './icons/logo-mark-mono.svg',
+  './assets/fonts/roboto-mono.woff2',
+  './assets/fonts/roboto-mono-italic.woff2',
+  './assets/fonts/lexend-deca.woff2',
+  './assets/fonts/OFL-RobotoMono.txt',
+  './assets/fonts/OFL-LexendDeca.txt',
+  './icons/logo.svg',
+  './icons/logo-mono.svg',
+  './icons/16.png',
   './icons/18.png',
   './icons/32.png',
   './icons/180.png',
@@ -31,6 +32,7 @@ const APP_SHELL = [
   './js/stats.js',
   './js/util.js',
   './js/icons.js',
+  './js/themes.js',
   './js/theme.js',
   './js/ui.js',
   './js/widgets.js',
@@ -51,6 +53,7 @@ const APP_SHELL = [
   './js/dialogs/dailyNote.js',
   './js/dialogs/onboarding.js',
   './js/dialogs/command.js',
+  './js/dialogs/themePicker.js',
 ];
 
 self.addEventListener('install', (event) => {

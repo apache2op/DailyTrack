@@ -1,6 +1,6 @@
 import { store, normalizeReminder } from '../store.js';
 import {
-  COLORS, DEFAULT_COLOR, DEFAULT_ICON, ICON_CHOICES, TIME_GROUPS, SCHEDULE_CHOICES,
+  DEFAULT_ICON, ICON_CHOICES, TIME_GROUPS, SCHEDULE_CHOICES,
   TYPE_CHOICES, timeGroup,
 } from '../templates.js';
 import { orderedWeekdays, weekdayShort, timeToMinutes, normalizeTime } from '../dates.js';
@@ -10,13 +10,12 @@ import { openModal, icon, showToast } from '../ui.js';
 import { bindCloseButtons, setFormError } from './common.js';
 import { esc, formatNum } from '../util.js';
 
-function previewMarkup({ name, iconName, color, type, target, unit, schedule, timeOfDay, weekStart }) {
-  const safeColor = /^#[0-9a-fA-F]{6}$/.test(color) ? color : DEFAULT_COLOR;
+function previewMarkup({ name, iconName, type, target, unit, schedule, timeOfDay, weekStart }) {
   const safeIcon = iconName || DEFAULT_ICON;
   const targetText = type === 'count'
     ? `${formatNum(target)} ${String(unit || 'times').trim() || 'times'}`
     : type === 'duration' ? `${formatNum(target)} min` : 'Yes / no';
-  return `<span class="habit-tile habit-tile--md" style="--habit:${esc(safeColor)}" aria-hidden="true">${icon(safeIcon)}</span>
+  return `<span class="habit-tile habit-tile--md" aria-hidden="true">${icon(safeIcon)}</span>
     <span class="hf-preview-copy">
       <b>${esc(name || 'New habit')}</b>
       <span>${esc(scheduleLabel(schedule, weekStart))} · ${esc(targetText)} · ${esc(timeGroup(timeOfDay).label)}</span>
@@ -36,7 +35,6 @@ export function openHabitForm(habitId = null) {
     ? {
       name: existing.name,
       icon: existing.icon || DEFAULT_ICON,
-      color: existing.color || DEFAULT_COLOR,
       type: existing.type || 'check',
       target: Number(existing.target) || 1,
       unit: existing.unit || '',
@@ -48,7 +46,6 @@ export function openHabitForm(habitId = null) {
     : {
       name: '',
       icon: DEFAULT_ICON,
-      color: DEFAULT_COLOR,
       type: 'check',
       target: 1,
       unit: '',
@@ -58,10 +55,6 @@ export function openHabitForm(habitId = null) {
       reminder: { enabled: false, time: '09:00' },
     };
 
-  const presetMatch = COLORS.find((c) => c.value.toUpperCase() === String(draft.color).toUpperCase());
-  const customActiveInitial = !presetMatch;
-  const customColorInitial = /^#[0-9a-fA-F]{6}$/.test(draft.color) ? draft.color : DEFAULT_COLOR;
-  const chosenPreset = presetMatch ? presetMatch.value : null;
   const weekdays = orderedWeekdays(weekStart);
   const title = existing ? 'Edit habit' : 'New habit';
 
@@ -87,28 +80,6 @@ export function openHabitForm(habitId = null) {
                 <input class="choice-input" type="radio" name="icon" value="${c.id}" ${draft.icon === c.id ? 'checked' : ''}>
                 <span class="icon-choice-tile">${icon(c.id)}<span class="sr-only">${esc(c.label)}</span></span>
               </label>`).join('')}
-            </div>
-          </div>
-
-          <div class="field">
-            <div class="field-label">Color</div>
-            <div class="color-picker-row">
-              <div class="color-picker" role="radiogroup" aria-label="Habit color">
-                ${COLORS.map((c) => `<label class="color-choice" title="${esc(c.name)}">
-                  <input class="choice-input" type="radio" name="color" value="${c.value}" ${chosenPreset === c.value && !customActiveInitial ? 'checked' : ''}>
-                  <span class="color-dot" style="background:${c.value}"></span>
-                  <span class="sr-only">${esc(c.name)}</span>
-                </label>`).join('')}
-                <label class="color-choice" title="Custom color">
-                  <input class="choice-input" type="radio" name="color" value="__custom__" ${customActiveInitial ? 'checked' : ''}>
-                  <span class="color-dot color-dot--custom" id="hf-custom-swatch" style="--custom:${customColorInitial}">${icon('plus')}</span>
-                  <span class="sr-only">Custom color</span>
-                </label>
-              </div>
-              <label class="custom-color-label" for="hf-custom-color">
-                <input type="color" id="hf-custom-color" class="custom-color-input" value="${customColorInitial}" aria-label="Pick a custom color">
-                <span>Custom</span>
-              </label>
             </div>
           </div>
         </section>
@@ -142,7 +113,7 @@ export function openHabitForm(habitId = null) {
               <small class="field-hint">A smaller version counts as a minimum day and keeps your streak alive. Leave 0 for none.</small>
             </div>
           </div>
-          <p class="field-hint" data-type-only="check">${icon('info')} For yes / no habits, any check-in counts. You can still log a <b>minimum day</b> from the day sheet on low-energy days.</p>
+          <p class="field-hint" data-type-only="check">${icon('info')} <span>For yes / no habits, any check-in counts. You can still log a <b>minimum day</b> from the day sheet on low-energy days.</span></p>
         </section>
 
         <section class="form-section">
@@ -223,8 +194,6 @@ export function openHabitForm(habitId = null) {
       const preview = modal.dialog.querySelector('#hf-preview');
       const errorEl = modal.dialog.querySelector('#hf-error');
       const nameInput = modal.dialog.querySelector('#hf-name');
-      const customColorInput = modal.dialog.querySelector('#hf-custom-color');
-      const customSwatch = modal.dialog.querySelector('#hf-custom-swatch');
       const reminderEnabled = modal.dialog.querySelector('#hf-reminder-enabled');
       const reminderTime = modal.dialog.querySelector('#hf-reminder-time');
       const unitInput = modal.dialog.querySelector('#hf-unit');
@@ -235,12 +204,6 @@ export function openHabitForm(habitId = null) {
       const saveBtn = modal.dialog.querySelector('#hf-save');
 
       const checked = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value || '';
-      const customRadio = () => form.querySelector('input[name="color"][value="__custom__"]');
-
-      function currentColor() {
-        if (customRadio()?.checked) return customColorInput.value;
-        return checked('color') || '#E06A1F';
-      }
 
       function currentSchedule() {
         const scheduleType = checked('scheduleType') || 'daily';
@@ -256,9 +219,6 @@ export function openHabitForm(habitId = null) {
       function sync() {
         const type = checked('type') || 'check';
         const scheduleType = checked('scheduleType') || 'daily';
-        const customOn = !!customRadio()?.checked;
-        const color = customOn ? customColorInput.value : (checked('color') || '#E06A1F');
-        customSwatch.style.setProperty('--custom', customColorInput.value);
 
         form.querySelectorAll('[data-type-only]').forEach((el) => {
           el.hidden = !el.dataset.typeOnly.split(' ').includes(type);
@@ -274,7 +234,6 @@ export function openHabitForm(habitId = null) {
         preview.innerHTML = previewMarkup({
           name: nameInput.value.trim(),
           iconName: checked('icon') || DEFAULT_ICON,
-          color,
           type,
           target: Number(form.querySelector('input[name="target"]').value) || (type === 'check' ? 1 : 0),
           unit: unitInput.value.trim(),
@@ -291,19 +250,7 @@ export function openHabitForm(habitId = null) {
         setFormError(errorEl, '');
       }
 
-      form.addEventListener('input', (event) => {
-        if (event.target === customColorInput) {
-          const r = customRadio();
-          if (r) r.checked = true;
-        }
-        if (event.target.matches('input[name="color"]') && event.target.value !== '__custom__') {
-          // Selecting a preset turns off the custom option automatically via radio group.
-        }
-        if (event.target === unitInput) {
-          // Unit only applies to count habits; harmless for others.
-        }
-        sync();
-      });
+      form.addEventListener('input', sync);
       form.addEventListener('change', sync);
 
       if (icsBtn) {
@@ -324,14 +271,11 @@ export function openHabitForm(habitId = null) {
         const type = String(fd.get('type') || 'check');
         const scheduleType = String(fd.get('scheduleType') || 'daily');
         const name = String(fd.get('name') || '').trim().replace(/\s+/g, ' ');
-        const customOn = !!customRadio()?.checked;
-        const color = customOn ? customColorInput.value : String(fd.get('color') || '#E06A1F');
         const rawTarget = fd.get('target');
         const rawMinimum = fd.get('minimum');
         return {
           name,
           icon: String(fd.get('icon') || DEFAULT_ICON),
-          color,
           type,
           target: type === 'check' ? 1 : Number(rawTarget),
           unit: type === 'count' ? String(fd.get('unit') || '').trim() : (type === 'duration' ? 'min' : ''),

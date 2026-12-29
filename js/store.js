@@ -10,18 +10,26 @@ import { normalizeSchedule, isPausedOn } from './schedule.js';
 import { isSuccess } from './stats.js';
 import { buildCSV, csvFilename, jsonFilename } from './exporters.js';
 import { deepClone, isHexColor, roundTo, sortByOrder, uid } from './util.js';
+import { normalizeCustomTheme, normalizeThemeName } from './theme.js';
+import {
+  DEFAULT_LIGHT_THEME, DEFAULT_DARK_THEME, isThemeName,
+} from './themes.js';
 
 export const SCHEMA_VERSION = 3;
 export const DEFAULT_SETTINGS = Object.freeze({
   name: '',
-  theme: 'system',
+  theme: DEFAULT_DARK_THEME,
+  autoSwitchTheme: false,
+  themeLight: DEFAULT_LIGHT_THEME,
+  themeDark: DEFAULT_DARK_THEME,
+  customTheme: null,
+  favThemes: [],
   weekStart: 1,
   onboardingDone: false,
   notificationsEnabled: false,
   createdAt: null,
 });
 const META_SETTINGS = 'settings';
-const THEME_CACHE_KEY = 'dt.theme';
 
 function safeStorageGet(key) {
   try {
@@ -39,8 +47,9 @@ function safeStorageSet(key, value) {
   }
 }
 
-function normalizeTheme(theme) {
-  return ['system', 'light', 'dark'].includes(theme) ? theme : 'system';
+function cleanThemeList(list) {
+  if (!Array.isArray(list)) return [];
+  return [...new Set(list.filter(isThemeName))].slice(0, 80);
 }
 
 function normalizeWeekStart(value) {
@@ -103,7 +112,13 @@ export function sanitizeSettings(raw, now = nowISO()) {
   const s = { ...DEFAULT_SETTINGS, createdAt: now };
   if (!raw || typeof raw !== 'object') return s;
   if (typeof raw.name === 'string') s.name = raw.name.trim().slice(0, 40);
-  s.theme = normalizeTheme(raw.theme);
+  const legacySystem = raw.theme === 'system';
+  s.theme = normalizeThemeName(raw.theme);
+  s.autoSwitchTheme = 'autoSwitchTheme' in raw ? !!raw.autoSwitchTheme : legacySystem;
+  s.themeLight = isThemeName(raw.themeLight) ? raw.themeLight : DEFAULT_LIGHT_THEME;
+  s.themeDark = isThemeName(raw.themeDark) ? raw.themeDark : DEFAULT_DARK_THEME;
+  s.customTheme = normalizeCustomTheme(raw.customTheme, s.theme);
+  s.favThemes = cleanThemeList(raw.favThemes);
   s.weekStart = normalizeWeekStart(raw.weekStart);
   s.notificationsEnabled = !!raw.notificationsEnabled;
   s.onboardingDone = !!raw.onboardingDone;
@@ -183,12 +198,13 @@ export function migrateV2Habits(rawHabits, { today = todayISO(), theme = null, n
     });
   });
 
-  const settings = {
+  const settings = sanitizeSettings({
     ...DEFAULT_SETTINGS,
-    theme: normalizeTheme(theme),
+    theme: theme === 'light' ? DEFAULT_LIGHT_THEME : (theme === 'system' ? DEFAULT_DARK_THEME : (theme || DEFAULT_DARK_THEME)),
+    autoSwitchTheme: theme === 'system',
     onboardingDone: true,
     createdAt: now,
-  };
+  }, now);
 
   return {
     habits,
@@ -431,9 +447,6 @@ export class Store {
       ready: true,
     };
     this.migrationInfo = migrationInfo;
-    if (safeStorageGet(THEME_CACHE_KEY) == null) {
-      safeStorageSet(THEME_CACHE_KEY, this.state.settings.theme);
-    }
     this.emit();
   }
 
@@ -758,19 +771,23 @@ export class Store {
     const current = this.state.settings;
     const next = { ...current };
     if ('name' in patch) next.name = String(patch.name ?? '').trim().slice(0, 40);
-    if ('theme' in patch) next.theme = normalizeTheme(patch.theme);
+    if ('theme' in patch) next.theme = normalizeThemeName(patch.theme);
+    if ('autoSwitchTheme' in patch) next.autoSwitchTheme = !!patch.autoSwitchTheme;
+    if ('themeLight' in patch) next.themeLight = isThemeName(patch.themeLight) ? patch.themeLight : next.themeLight;
+    if ('themeDark' in patch) next.themeDark = isThemeName(patch.themeDark) ? patch.themeDark : next.themeDark;
+    if ('customTheme' in patch) next.customTheme = patch.customTheme == null ? null : normalizeCustomTheme(patch.customTheme, next.theme);
+    if ('favThemes' in patch) next.favThemes = cleanThemeList(patch.favThemes);
     if ('weekStart' in patch) next.weekStart = normalizeWeekStart(patch.weekStart);
     if ('notificationsEnabled' in patch) next.notificationsEnabled = !!patch.notificationsEnabled;
     if ('onboardingDone' in patch) next.onboardingDone = !!patch.onboardingDone;
     next.createdAt = current.createdAt || nowISO();
     await db.put('meta', { key: META_SETTINGS, value: next });
-    safeStorageSet(THEME_CACHE_KEY, next.theme);
     this.state.settings = next;
     this.emit();
     return next;
   }
 
-  async completeOnboarding({ name = '', theme = 'system', weekStart = 1, notificationsEnabled = false, templateIds = [] }) {
+  async completeOnboarding({ name = '', theme = 'serika_dark', weekStart = 1, notificationsEnabled = false, templateIds = [] }) {
     const now = nowISO();
     const today = todayISO();
     let order = this._nextOrder();
@@ -781,21 +798,20 @@ export class Store {
       newHabits.push(this._makeHabit({ ...template, reminder: { enabled: false, time: '09:00' } }, order, now, today));
       order += 1;
     }
-    const settings = {
+    const settings = sanitizeSettings({
       ...this.state.settings,
       name: cleanText(name, 40),
-      theme: normalizeTheme(theme),
+      theme,
       weekStart: normalizeWeekStart(weekStart),
       notificationsEnabled: !!notificationsEnabled,
       onboardingDone: true,
       createdAt: this.state.settings.createdAt || now,
-    };
+    }, now);
     if (newHabits.length) await db.putMany('habits', newHabits);
     await db.put('meta', { key: META_SETTINGS, value: settings });
     this.state.habits = [...this.state.habits, ...newHabits];
     this.state.settings = settings;
     await db.put('meta', { key: 'schemaVersion', value: SCHEMA_VERSION });
-    safeStorageSet(THEME_CACHE_KEY, settings.theme);
     this.emit();
     return { habits: newHabits, settings };
   }
@@ -815,6 +831,11 @@ export class Store {
       settings: {
         name: this.state.settings.name,
         theme: this.state.settings.theme,
+        autoSwitchTheme: this.state.settings.autoSwitchTheme,
+        themeLight: this.state.settings.themeLight,
+        themeDark: this.state.settings.themeDark,
+        customTheme: this.state.settings.customTheme ? deepClone(this.state.settings.customTheme) : null,
+        favThemes: [...this.state.settings.favThemes],
         weekStart: this.state.settings.weekStart,
         notificationsEnabled: this.state.settings.notificationsEnabled,
         onboardingDone: this.state.settings.onboardingDone,
@@ -875,7 +896,6 @@ export class Store {
       settings: clean.settings,
       ready: true,
     };
-    safeStorageSet(THEME_CACHE_KEY, clean.settings.theme);
     this.emit();
     return {
       habits: clean.habits.length,

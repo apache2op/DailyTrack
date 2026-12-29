@@ -36,7 +36,6 @@ function collectItems(store) {
         date: entry.date,
         habitId: habit.id,
         habitName: habit.name,
-        habitColor: habit.color,
         habitIcon: habit.icon,
         status: entry.status || null,
         value: entry.value || 0,
@@ -109,8 +108,8 @@ function itemHtml(item, today) {
   const statusPill = item.status
     ? `<span class="pill pill-status pill-${esc(item.status)}">${icon(meta.icon)} ${esc(item.status === 'done' ? 'Done' : meta.label)}</span>`
     : '<span class="pill pill-soft">Note only</span>';
-  const habitTile = tileHtml({ color: item.habitColor, icon: item.habitIcon }, 'sm');
-  return `<article class="journal-item journal-item--habit" style="--habit:${esc(item.habitColor)}">
+  const habitTile = tileHtml({ icon: item.habitIcon }, 'sm');
+  return `<article class="journal-item journal-item--habit">
     <div class="journal-item-main">
       ${habitTile}
       <div class="journal-item-copy">

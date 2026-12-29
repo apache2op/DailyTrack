@@ -9,7 +9,7 @@ import {
   getTodaySummary, getBestFlameHabit, getStreaks, getFlameInfo, getRangeAggregate, countWeekSuccesses,
 } from '../stats.js';
 import {
-  icon, flameSvg, flameLabel, tileHtml, ringHtml, percentLabel, mascotSvg,
+  icon, flameSvg, flameLabel, tileHtml, ringHtml, percentLabel,
 } from '../ui.js';
 import { weekStripHtml } from '../widgets.js';
 import { esc, formatNum, clamp01 } from '../util.js';
@@ -195,7 +195,7 @@ function streakHeroHtml({ best, today, weekStart }) {
   const desc = isOff
     ? (streaks.best > 0
       ? 'A missed scheduled day put the flame out. Rest days are safe, check in today to relight it.'
-      : 'Check in today to light your first spark. The flame changes color as your streak grows.')
+      : 'Check in today to light your first spark. The flame grows from spark to mega as your streak grows.')
     : flame.description;
   const unitLabel = `${streaks.unit}${streaks.current === 1 ? '' : 's'}`;
 
@@ -268,20 +268,10 @@ function noteCardHtml(store, today) {
          ${meta.length ? `<div class="note-meta">${meta.join('')}</div>` : ''}`
       : '<p class="note-text note-text--placeholder">How did today feel? One line is enough, no one else will read it.</p>'}
     <div class="note-foot">
-      <span class="note-saved">${hasNote ? `${icon('cloud')} Saved on this device` : 'Private · local only'}</span>
+      ${hasNote ? `<span class="note-saved">${icon('cloud')} Saved on this device</span>` : ''}
       <button class="btn btn-soft btn-sm" type="button" data-action="open-daily-note" data-date="${today}">${icon('pen')} ${hasNote ? 'Edit note' : 'Add note'}</button>
     </div>
   </section>`;
-}
-
-function shortcutStripHtml() {
-  return `<div class="shortcut-strip" aria-label="Keyboard shortcuts">
-    <span class="shortcut-label">Shortcuts</span>
-    <span class="kbd-group"><kbd>N</kbd><span>New habit</span></span>
-    <span class="kbd-group"><kbd>D</kbd><span>Daily note</span></span>
-    <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd><span>Commands</span></span>
-    <span class="kbd-group"><kbd>1</kbd>–<kbd>4</kbd><span>Views</span></span>
-  </div>`;
 }
 
 export function renderToday({ store, ui }) {
@@ -302,15 +292,14 @@ export function renderToday({ store, ui }) {
       <h1 class="view-title">${esc(greeting)}</h1>
     </div>
     <div class="head-tools">
-      <button class="icon-btn hide-mobile" type="button" data-action="open-command" aria-label="Search and commands" title="Search and commands (Ctrl+K)">${icon('search')}</button>
-      <button class="btn btn-primary" type="button" data-action="new-habit" aria-label="New habit">${icon('plus')}<span class="btn-label">New habit</span></button>
+      <button class="btn btn-primary" type="button" data-action="new-habit" aria-label="New habit">${icon('plus')}<span class="btn-label">new habit</span></button>
     </div>
   </header>`;
+  const fab = `<button class="fab-add" type="button" data-action="new-habit" aria-label="New habit" title="New habit">${icon('plus')}</button>`;
 
   if (active.length === 0) {
     return `<div class="view today-view">${head}
       <div class="card today-empty">
-        <div class="empty-art">${mascotSvg()}</div>
         <h2>Start with one small thing</h2>
         <p>No habits yet. Pick something tiny enough for your busiest day, your flame will do the rest.</p>
         <div class="empty-actions">
@@ -322,6 +311,7 @@ export function renderToday({ store, ui }) {
           <span>${icon('flame')} Rest days keep your streak</span>
         </div>
       </div>
+      ${fab}
     </div>`;
   }
 
@@ -364,7 +354,6 @@ export function renderToday({ store, ui }) {
         ${progressCardHtml(summary, { activeCount: active.length, today, weekStart, habits, entries })}
         ${dueHtml}
         ${restHtml}
-        ${shortcutStripHtml()}
       </div>
       <aside class="today-right" aria-label="Streaks and reflection">
         ${streakHeroHtml({ best, today, weekStart })}
@@ -372,5 +361,6 @@ export function renderToday({ store, ui }) {
         ${noteCardHtml(store, today)}
       </aside>
     </div>
+    ${fab}
   </div>`;
 }

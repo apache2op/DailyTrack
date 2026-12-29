@@ -6,12 +6,14 @@ export function icon(name, className = '') {
   return iconSvg(name, className);
 }
 
-export function mascotSvg(className = '') {
-  return `<svg class="mascot ${className}" viewBox="0 0 200 220" aria-hidden="true" focusable="false"><use href="#mascot"></use></svg>`;
+export function logoSvg(className = '') {
+  return `<svg class="logo-mark ${className}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#logo-dt"></use></svg>`;
 }
 
-export function mascotMonoSvg(className = '') {
-  return `<svg class="mascot mascot--mono ${className}" viewBox="0 0 200 220" aria-hidden="true" focusable="false"><use href="#mascotMono"></use></svg>`;
+export function brandLockup({ href = null, small = false } = {}) {
+  const inner = `${logoSvg()}<span class="brand-text"><span class="brand-sub">small habits</span><span class="brand-word">dailytrack</span></span>`;
+  if (href) return `<a class="brand-lockup${small ? ' brand-lockup--sm' : ''}" href="${href}" aria-label="DailyTrack home">${inner}</a>`;
+  return `<span class="brand-lockup${small ? ' brand-lockup--sm' : ''}">${inner}</span>`;
 }
 
 export function flameSvg(flameOrTier, { size = 'md', className = '', label = '' } = {}) {
@@ -20,11 +22,11 @@ export function flameSvg(flameOrTier, { size = 'md', className = '', label = '' 
   const a11y = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
   return `<span class="flame flame--${size} flame-tier-${tier} ${lit ? 'is-lit' : 'is-off'} ${className}" ${a11y}>
     <svg viewBox="0 0 64 88" aria-hidden="true" focusable="false">
-      <ellipse class="flame-glow" cx="32" cy="49" rx="28" ry="36"></ellipse>
+      <ellipse class="flame-glow" cx="32" cy="44" rx="25" ry="30"></ellipse>
       <g class="flame-lit">
-        <path class="flame-outer" d="M33 4c2 12 16 20 17 38 1 18-9 32-18 32S13 60 14 43c1-12 8-19 11-30 3 7 6 12 8 16 2-8 1-16 0-25z"></path>
-        <path class="flame-mid" d="M32 32c5 8 10 13 9 22-1 7-5 11-9 11s-8-4-9-11c-1-8 4-13 5-19 1 3 2 5 4 7 0-4 0-7 0-10z"></path>
-        <path class="flame-core" d="M32 49c3 4 5 7 4 11-1 4-3 6-4 6s-4-2-4-6c0-4 2-7 4-11z"></path>
+        <path class="flame-outer" d="M32 11c8 9 20 21 20 36 0 14-9 25-20 25s-20-11-20-25c0-15 12-27 20-36z"></path>
+        <path class="flame-mid" d="M32 35c5 5 11 11 11 19 0 8-5 14-11 14s-11-6-11-14c0-8 6-14 11-19z"></path>
+        <path class="flame-core" d="M32 50c2.4 3 5.5 5.5 5.5 9.5 0 4.2-2.5 7-5.5 7s-5.5-2.8-5.5-7c0-4 3.1-6.5 5.5-9.5z"></path>
       </g>
       <g class="flame-off">
         <ellipse class="wick-base" cx="32" cy="83" rx="12" ry="4.5"></ellipse>
@@ -38,8 +40,7 @@ export function flameSvg(flameOrTier, { size = 'md', className = '', label = '' 
 }
 
 export function tileHtml(habit, size = 'md') {
-  const color = /^#[0-9a-fA-F]{6}$/.test(habit.color || '') ? habit.color : '#E06A1F';
-  return `<span class="habit-tile habit-tile--${size}" style="--habit:${esc(color)}" aria-hidden="true">${icon(habit.icon || 'target')}</span>`;
+  return `<span class="habit-tile habit-tile--${size}" aria-hidden="true">${icon(habit.icon || 'target')}</span>`;
 }
 
 export function ringHtml(ratio, { size = 64, thickness = 6, color = 'var(--leaf)', className = '', inner = '', label = '' } = {}) {
