@@ -46,6 +46,7 @@ const ui = {
 };
 let currentRoute = { name: 'today', key: 'today' };
 let lastRenderedKey = null;
+let lastAnimatedRoute = null;
 let trackerModeTouched = false;
 let actionBusy = false;
 
@@ -298,9 +299,20 @@ function renderApp({ scrollTop = false } = {}) {
   }
   ui.now = new Date();
   const viewHtml = renderRoute(currentRoute);
+  const animateRoute = currentRoute.key !== lastAnimatedRoute;
   app.innerHTML = `${topbarHtml(currentRoute)}<main id="view-root" class="view-root">${viewHtml}</main>${footerHtml()}`;
   document.title = `${pageTitle(currentRoute)} · DailyTrack`;
   lastRenderedKey = currentRoute.key;
+  if (animateRoute) {
+    lastAnimatedRoute = currentRoute.key;
+    const viewEl = app.querySelector('.view');
+    if (viewEl) {
+      viewEl.classList.add('is-entering');
+      const clearEntering = () => viewEl.classList.remove('is-entering');
+      viewEl.addEventListener('animationend', clearEntering, { once: true });
+      window.setTimeout(clearEntering, 320);
+    }
+  }
   if (focusSelector) {
     const target = app.querySelector(focusSelector);
     if (target) target.focus({ preventScroll: true });

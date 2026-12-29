@@ -6,6 +6,7 @@
   <title>DailyTrack: Small habits, daily glow</title>
   <meta name="description" content="DailyTrack is a local-first habit tracker. Track daily habits, keep fair streaks, write reflections and see patterns. Your data stays in this browser and the app works offline. No account needed.">
   <meta name="theme-color" content="#323437">
+  <meta name="msapplication-TileColor" content="#323437">
   <meta name="color-scheme" content="light dark">
   <meta name="application-name" content="DailyTrack">
   <meta name="author" content="apache2op">
@@ -51,8 +52,9 @@
         var isLight = lum > 0.45;
         root.dataset.theme = isLight ? 'light' : 'dark';
         root.style.colorScheme = isLight ? 'light' : 'dark';
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', colors.bg || '#323437');
+        document.querySelectorAll('meta[name="theme-color"], meta[name="msapplication-TileColor"]').forEach(function (meta) {
+          meta.setAttribute('content', colors.bg || '#323437');
+        });
       } catch (e) { /* private mode / storage blocked */ }
     })();
   </script>
