@@ -600,8 +600,8 @@ button.tracker-cell:hover { transform: translateY(-1px); background: var(--surfa
 .card-head h2 { font-family: var(--font-body); font-size: 15px; font-weight: 600; letter-spacing: -.015em; }
 .card-head .range { font-size: 10px; font-weight: 500; color: var(--sub-color); background: var(--sub-alt-color); border-radius: 4px; padding: 2px 6px; letter-spacing: 0; }
 .week-divider { background: var(--border); margin: 11px 0 10px; }
-.week-strip { gap: 4px; margin-top: 12px; }
-.wd { gap: 4px; }
+.week-strip { gap: 6px; margin-top: 13px; }
+.wd { gap: 8px; }
 .wd-letter { font-size: 9.5px; font-weight: 500; letter-spacing: 0; color: var(--sub-color); text-transform: lowercase; }
 .wd-circle { width: 34px; height: 34px; border-radius: 6px; background: transparent; border: 1px solid var(--border); color: var(--sub-color); font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: 0; }
 .wd .ring { width: 34px; height: 34px; }
@@ -859,3 +859,47 @@ button.tracker-cell:hover { transform: none; border-color: var(--accent-on-bg); 
   .fab-add:active { transform: scale(.96); }
   .fab-add:focus-visible { outline: 2px solid var(--bg-color); outline-offset: 2px; box-shadow: 0 0 0 4px var(--accent-on-bg); }
 }
+
+/* Equal-height week and note cards in the two-column Today layout */
+.week-card { display: flex; flex-direction: column; }
+.week-card .week-strip { margin-bottom: 11px; }
+.week-card .week-divider { margin: 0 0 10px; }
+.week-card .week-foot { margin-top: auto; }
+@media (max-width: 1319px) {
+  .today-right { align-items: stretch; }
+}
+
+/* Today empty state without logo */
+.today-empty { padding: 48px 24px 40px; }
+.today-empty h2 {
+  font-family: var(--font-body); font-size: clamp(28px, 3.4vw, 44px); line-height: 1.12; font-weight: 600;
+  letter-spacing: -.035em; color: var(--accent-on-bg); margin-top: 0; text-transform: lowercase;
+  max-width: 760px; text-wrap: balance;
+}
+.today-empty p { font-size: 13px; line-height: 1.65; color: var(--muted); max-width: 480px; margin-top: 12px; }
+.today-empty .empty-actions { margin-top: 22px; }
+.today-empty .empty-tips { margin-top: 22px; }
+@media (max-width: 720px) {
+  .today-empty { padding: 30px 16px 26px; }
+  .today-empty h2 { font-size: clamp(25px, 7.4vw, 34px); line-height: 1.14; max-width: 320px; }
+  .today-empty p { font-size: 11.5px; line-height: 1.65; margin-top: 10px; }
+  .today-empty .empty-actions { margin-top: 18px; width: 100%; }
+  .today-empty .empty-actions .btn { width: 100%; }
+  .today-empty .empty-tips { margin-top: 18px; }
+}
+
+/* Small-phone tracker toolbar fit */
+@media (max-width: 360px) {
+  .tracker-nav { gap: 4px; }
+  .tracker-period-title { font-size: 11.5px; letter-spacing: -.02em; }
+  .tracker-period-sub { font-size: 9px; }
+}
+
+/* Accent-line spacing matched to Today */
+.tr-habit { padding: 2px 4px 2px 16px; }
+@media (max-width: 860px) {
+  .tm-habit { width: 158px; min-width: 158px; max-width: 158px; }
+}
+
+/* Note action aligned right without placeholder status */
+.note-card .note-foot .btn-soft { margin-left: auto; }

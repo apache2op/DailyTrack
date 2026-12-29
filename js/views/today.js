@@ -9,7 +9,7 @@ import {
   getTodaySummary, getBestFlameHabit, getStreaks, getFlameInfo, getRangeAggregate, countWeekSuccesses,
 } from '../stats.js';
 import {
-  icon, flameSvg, flameLabel, tileHtml, ringHtml, percentLabel, logoSvg,
+  icon, flameSvg, flameLabel, tileHtml, ringHtml, percentLabel,
 } from '../ui.js';
 import { weekStripHtml } from '../widgets.js';
 import { esc, formatNum, clamp01 } from '../util.js';
@@ -268,7 +268,7 @@ function noteCardHtml(store, today) {
          ${meta.length ? `<div class="note-meta">${meta.join('')}</div>` : ''}`
       : '<p class="note-text note-text--placeholder">How did today feel? One line is enough, no one else will read it.</p>'}
     <div class="note-foot">
-      <span class="note-saved">${hasNote ? `${icon('cloud')} Saved on this device` : 'Private · local only'}</span>
+      ${hasNote ? `<span class="note-saved">${icon('cloud')} Saved on this device</span>` : ''}
       <button class="btn btn-soft btn-sm" type="button" data-action="open-daily-note" data-date="${today}">${icon('pen')} ${hasNote ? 'Edit note' : 'Add note'}</button>
     </div>
   </section>`;
@@ -300,7 +300,6 @@ export function renderToday({ store, ui }) {
   if (active.length === 0) {
     return `<div class="view today-view">${head}
       <div class="card today-empty">
-        <div class="empty-art">${logoSvg()}</div>
         <h2>Start with one small thing</h2>
         <p>No habits yet. Pick something tiny enough for your busiest day, your flame will do the rest.</p>
         <div class="empty-actions">

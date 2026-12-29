@@ -469,3 +469,30 @@
 @media (max-width: 420px) {
   .data-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* About card watermark and single-line description on wide screens */
+.settings-about { padding: 18px 22px; gap: 16px; }
+.about-copy { position: relative; z-index: 1; padding-right: 230px; }
+.about-copy p { max-width: none; }
+.about-watermark {
+  position: absolute; right: 32px; top: 50%; width: 188px; height: 188px;
+  transform: translateY(-50%) rotate(-10deg); display: grid; place-items: center;
+  color: var(--accent-on-bg); opacity: .1; pointer-events: none; z-index: 0;
+}
+.about-watermark .logo-mark { width: 100%; height: 100%; }
+@media (max-width: 1320px) {
+  .about-copy { padding-right: 170px; }
+  .about-watermark { width: 146px; height: 146px; right: 24px; }
+}
+@media (max-width: 980px) {
+  .about-copy { padding-right: 150px; }
+  .about-watermark { width: 128px; height: 128px; right: 22px; }
+}
+@media (max-width: 720px) {
+  .settings-about { padding: 14px 16px; }
+  .about-copy { padding-right: 0; }
+  .about-watermark { display: none; }
+}
+
+/* Journal accent-line spacing matched to Today */
+.journal-item--habit { padding-left: 16px; }

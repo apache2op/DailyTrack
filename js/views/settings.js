@@ -211,6 +211,7 @@ export function renderSettings({ store }) {
         <span>${icon('heart')} Open source</span>
       </div>
     </div>
+    <span class="about-watermark" aria-hidden="true">${logoSvg()}</span>
   </section>`;
 
   return `<div class="view settings-view">
