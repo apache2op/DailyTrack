@@ -910,3 +910,11 @@ button.tracker-cell:hover { transform: none; border-color: var(--accent-on-bg); 
 
 /* Note action aligned right without placeholder status */
 .note-card .note-foot .btn-soft { margin-left: auto; }
+
+/* Week divider spacing and hidden tracker scrollbar */
+.tracker-month { border-spacing: 4px 3px; }
+.tm-td.week-start, .tm-th.week-start { border-left: 2px solid var(--border); padding-left: 4px; }
+.tracker-view .tm-scroll,
+.tracker-view .tracker-week { scrollbar-width: none; -ms-overflow-style: none; }
+.tracker-view .tm-scroll::-webkit-scrollbar,
+.tracker-view .tracker-week::-webkit-scrollbar { display: none; width: 0; height: 0; }

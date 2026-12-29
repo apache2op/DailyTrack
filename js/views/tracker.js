@@ -121,9 +121,9 @@ function weekTable(active, store, { anchor, today, weekStart, mode }) {
 function monthColumns(year, month, weekStart) {
   const weeks = monthMatrix(year, month, weekStart);
   const cols = [];
-  weeks.forEach((week) => {
+  weeks.forEach((week, weekIndex) => {
     week.forEach((date, idx) => {
-      cols.push({ date, weekStart: idx === 0, blank: !date });
+      cols.push({ date, weekStart: weekIndex > 0 && idx === 0, blank: !date });
     });
   });
   return cols;
