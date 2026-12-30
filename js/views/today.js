@@ -2,17 +2,17 @@
 import {
   todayISO, formatDateLong, formatWeekRange, getWeekDates, greetingFor, startOfMonth,
   formatTimeLabel, formatClock, timeToMinutes, WEEKDAY_SHORT,
-} from '../dates.js';
-import { TIME_GROUPS } from '../templates.js';
-import { isWeeklyFlexible, scheduleLabel } from '../schedule.js';
+} from '../core/dates.js';
+import { TIME_GROUPS } from '../core/templates.js';
+import { isWeeklyFlexible, scheduleLabel } from '../core/schedule.js';
 import {
   getTodaySummary, getBestFlameHabit, getStreaks, getFlameInfo, getRangeAggregate, countWeekSuccesses,
-} from '../stats.js';
+} from '../core/stats.js';
 import {
   icon, flameSvg, flameLabel, tileHtml, ringHtml, percentLabel,
-} from '../ui.js';
-import { weekStripHtml } from '../widgets.js';
-import { esc, formatNum, clamp01 } from '../util.js';
+} from '../ui/ui.js';
+import { weekStripHtml } from '../ui/widgets.js';
+import { esc, formatNum, clamp01 } from '../core/util.js';
 
 function targetText(habit) {
   if (habit.type === 'count') return `${formatNum(habit.target)} ${habit.unit || 'times'}`.trim();

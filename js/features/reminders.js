@@ -2,10 +2,10 @@
 // There is no server or account, so notifications cannot be pushed while the app is closed.
 import {
   todayISO, addDays, timeToMinutes, nowISO, formatTimeLabel, normalizeTime,
-} from './dates.js';
-import { isFixedDueOn, nextFixedOccurrence } from './schedule.js';
-import { getTodaySummary, isSuccess } from './stats.js';
-import { downloadBlob, slugify } from './util.js';
+} from '../core/dates.js';
+import { isFixedDueOn, nextFixedOccurrence } from '../core/schedule.js';
+import { getTodaySummary, isSuccess } from '../core/stats.js';
+import { downloadBlob, slugify } from '../core/util.js';
 
 const NOTIFIED_KEY = 'dt.remindersNotified';
 const WEEKDAY_ICS = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];

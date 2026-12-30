@@ -1,11 +1,11 @@
-import { store } from '../store.js';
-import { STARTER_TEMPLATES, timeGroup } from '../templates.js';
-import { scheduleLabel } from '../schedule.js';
-import { openModal, icon, showToast, logoSvg, tileHtml, themeSwatchHtml } from '../ui.js';
-import { applyTheme, normalizeThemeName, ensureContrast } from '../theme.js';
-import { THEME_MAP, themeDisplayName } from '../themes.js';
-import { enableNotifications, notificationsSupported } from '../reminders.js';
-import { esc } from '../util.js';
+import { store } from '../data/store.js';
+import { STARTER_TEMPLATES, timeGroup } from '../core/templates.js';
+import { scheduleLabel } from '../core/schedule.js';
+import { openModal, icon, showToast, logoSvg, tileHtml, themeSwatchHtml } from '../ui/ui.js';
+import { applyTheme, normalizeThemeName, ensureContrast } from '../ui/theme.js';
+import { THEME_MAP, themeDisplayName } from '../ui/themes.js';
+import { enableNotifications, notificationsSupported } from '../features/reminders.js';
+import { esc } from '../core/util.js';
 
 const QUICK_THEMES = ['serika_dark', 'serika', 'dracula', 'nord', 'catppuccin', 'gruvbox_dark', 'rose_pine', 'aether'];
 

@@ -1,14 +1,14 @@
-import { store, normalizeReminder } from '../store.js';
+import { store, normalizeReminder } from '../data/store.js';
 import {
   DEFAULT_ICON, ICON_CHOICES, TIME_GROUPS, SCHEDULE_CHOICES,
   TYPE_CHOICES, timeGroup,
-} from '../templates.js';
-import { orderedWeekdays, weekdayShort, timeToMinutes, normalizeTime } from '../dates.js';
-import { normalizeSchedule, scheduleLabel } from '../schedule.js';
-import { downloadHabitICS } from '../reminders.js';
-import { openModal, icon, showToast } from '../ui.js';
+} from '../core/templates.js';
+import { orderedWeekdays, weekdayShort, timeToMinutes, normalizeTime } from '../core/dates.js';
+import { normalizeSchedule, scheduleLabel } from '../core/schedule.js';
+import { downloadHabitICS } from '../features/reminders.js';
+import { openModal, icon, showToast } from '../ui/ui.js';
 import { bindCloseButtons, setFormError } from './common.js';
-import { esc, formatNum } from '../util.js';
+import { esc, formatNum } from '../core/util.js';
 
 function previewMarkup({ name, iconName, type, target, unit, schedule, timeOfDay, weekStart }) {
   const safeIcon = iconName || DEFAULT_ICON;

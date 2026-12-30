@@ -1,5 +1,5 @@
 // Shared UI fragments, modal manager and toasts.
-import { esc, clamp01 } from './util.js';
+import { esc, clamp01 } from '../core/util.js';
 import { iconSvg } from './icons.js';
 
 export function icon(name, className = '') {

@@ -2,17 +2,17 @@
 import {
   todayISO, startOfMonth, formatDateShort, formatWeekRange, weekdayShort, weekdayLong,
   orderedWeekdays, WEEKDAY_SHORT,
-} from '../dates.js';
-import { isWeeklyFlexible, scheduleLabel } from '../schedule.js';
+} from '../core/dates.js';
+import { isWeeklyFlexible, scheduleLabel } from '../core/schedule.js';
 import {
   getWeeklyReview, getWeeklyTrend, getWeekdayPattern, getAggregateHeatmap,
   getMoodInsight, getHabitSummary,
-} from '../stats.js';
+} from '../core/stats.js';
 import {
   icon, flameSvg, flameLabel, tileHtml, ringHtml, percentLabel, logoSvg,
-} from '../ui.js';
-import { heatmapHtml, heatmapLegendHtml } from '../widgets.js';
-import { esc, clamp01, formatNum } from '../util.js';
+} from '../ui/ui.js';
+import { heatmapHtml, heatmapLegendHtml } from '../ui/widgets.js';
+import { esc, clamp01, formatNum } from '../core/util.js';
 
 function trendBarsHtml(trend) {
   const bars = trend.map((week) => {

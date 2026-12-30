@@ -1,5 +1,5 @@
-import { store } from './store.js';
-import { downloadBlob } from './util.js';
+import { store } from '../data/store.js';
+import { downloadBlob } from '../core/util.js';
 
 export function downloadJSONBackup() {
   const names = store.exportFilenames();

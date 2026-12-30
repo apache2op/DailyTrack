@@ -1,17 +1,17 @@
 // Habit detail: flame status, consistency, year heatmap and notes timeline.
 import {
   todayISO, formatDateMedium, formatDateLong, startOfMonth, toISO, formatDateShort,
-} from '../dates.js';
+} from '../core/dates.js';
 import {
   isPausedOn, isWeeklyFlexible, scheduleLabel, targetSummary, minimumSummary,
-} from '../schedule.js';
-import { timeGroup } from '../templates.js';
+} from '../core/schedule.js';
+import { timeGroup } from '../core/templates.js';
 import {
   getHabitSummary, getHabitHeatmap,
-} from '../stats.js';
-import { icon, flameSvg, flameLabel, tileHtml, percentLabel, statusMeta } from '../ui.js';
-import { heatmapHtml, heatmapLegendHtml } from '../widgets.js';
-import { esc, clamp01, formatNum } from '../util.js';
+} from '../core/stats.js';
+import { icon, flameSvg, flameLabel, tileHtml, percentLabel, statusMeta } from '../ui/ui.js';
+import { heatmapHtml, heatmapLegendHtml } from '../ui/widgets.js';
+import { esc, clamp01, formatNum } from '../core/util.js';
 
 function statCardHtml({ label, value, caption, barRatio = null, tone = 'ember' }) {
   const bar = barRatio == null ? '' : `<div class="stat-bar"><span style="width:${Math.round(clamp01(barRatio) * 100)}%;background:var(--${tone})"></span></div>`;

@@ -211,16 +211,10 @@ DailyTrack/
 │   └── dialogs.css             modals, forms, day sheet, onboarding, palette, toasts
 ├── js/
 │   ├── main.js                 boot, routing, shell, delegated actions, shortcuts
-│   ├── db.js / store.js        IndexedDB persistence, migration, import/export, undo
-│   ├── dates.js / schedule.js  local-date helpers and schedule semantics
-│   ├── stats.js                streaks, flame sizes, consistency, insights, heatmaps
-│   ├── templates.js / icons.js design data and inline SVG sprite + dt logo
-│   ├── themes.js / theme.js        Monkeytype palettes and contrast-safe theme resolution
-│   ├── ui.js                     flame/logo/tile fragments, modals, toasts
-│   ├── widgets.js              week strip + heatmap widgets
-│   ├── reminders.js            .ics builder + browser nudges
-│   ├── exporters.js / recap.js CSV/JSON naming + local recap PNG
-│   ├── downloads.js            backup download helpers
+│   ├── data/                   db.js, store.js, exporters.js (persistence, migration, import/export)
+│   ├── core/                   dates.js, schedule.js, stats.js, templates.js, util.js
+│   ├── ui/                     icons.js, themes.js, theme.js, ui.js, widgets.js
+│   ├── features/               reminders.js, recap.js, downloads.js
 │   ├── views/                  today, tracker, habit, insights, journal, settings
 │   └── dialogs/                habit form, day sheet, daily note, onboarding, command palette, theme window, theme picker, confirm
 ├── scripts/serve.mjs           tiny zero-dependency local server

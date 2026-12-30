@@ -1,17 +1,17 @@
 // Settings: name, theme, week start, reminders, local data, habit management.
 import {
   todayISO, formatDateMedium, formatTimeLabel, toISO,
-} from '../dates.js';
+} from '../core/dates.js';
 import {
   isPausedOn, scheduleLabel, targetSummary, isWeeklyFlexible,
-} from '../schedule.js';
-import { getStreaks } from '../stats.js';
-import { APP_VERSION } from '../templates.js';
-import { icon, tileHtml, logoSvg, themeSwatchHtml } from '../ui.js';
-import { notificationsSupported, notificationPermission } from '../reminders.js';
-import { resolveTheme, SORTED_THEMES } from '../theme.js';
-import { themeDisplayName } from '../themes.js';
-import { esc, formatNum } from '../util.js';
+} from '../core/schedule.js';
+import { getStreaks } from '../core/stats.js';
+import { APP_VERSION } from '../core/templates.js';
+import { icon, tileHtml, logoSvg, themeSwatchHtml } from '../ui/ui.js';
+import { notificationsSupported, notificationPermission } from '../features/reminders.js';
+import { resolveTheme, SORTED_THEMES } from '../ui/theme.js';
+import { themeDisplayName } from '../ui/themes.js';
+import { esc, formatNum } from '../core/util.js';
 
 function sectionHead(iconName, title, sub = '') {
   return `<div class="section-head">

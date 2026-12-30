@@ -2,13 +2,13 @@
 import {
   todayISO, addDays, getWeekDates, startOfWeek, formatWeekRange, formatMonthYear,
   formatDateMedium, formatDateShort, weekdayShort, weekdayNarrow, monthMatrix, WEEKDAY_SHORT,
-} from '../dates.js';
+} from '../core/dates.js';
 import {
   getStatusOn, getStreaks, getFlameInfo, countWeekSuccesses,
-} from '../stats.js';
-import { isWeeklyFlexible, isPausedOn, scheduleLabel } from '../schedule.js';
-import { icon, flameSvg, flameLabel, tileHtml, statusMeta } from '../ui.js';
-import { esc, formatNum } from '../util.js';
+} from '../core/stats.js';
+import { isWeeklyFlexible, isPausedOn, scheduleLabel } from '../core/schedule.js';
+import { icon, flameSvg, flameLabel, tileHtml, statusMeta } from '../ui/ui.js';
+import { esc, formatNum } from '../core/util.js';
 
 function flameChip(habit, entries, today, weekStart) {
   const streaks = getStreaks(habit, entries, today, weekStart);

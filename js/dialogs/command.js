@@ -1,11 +1,11 @@
-import { store } from '../store.js';
-import { todayISO } from '../dates.js';
-import { scheduleLabel } from '../schedule.js';
-import { openModal, icon, showToast } from '../ui.js';
+import { store } from '../data/store.js';
+import { todayISO } from '../core/dates.js';
+import { scheduleLabel } from '../core/schedule.js';
+import { openModal, icon, showToast } from '../ui/ui.js';
 import { openHabitForm } from './habitForm.js';
 import { openDailyNote } from './dailyNote.js';
-import { downloadJSONBackup, downloadCSVExport } from '../downloads.js';
-import { esc } from '../util.js';
+import { downloadJSONBackup, downloadCSVExport } from '../features/downloads.js';
+import { esc } from '../core/util.js';
 
 export function openCommandPalette() {
   const today = todayISO();
