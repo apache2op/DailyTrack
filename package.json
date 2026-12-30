@@ -1,6 +1,6 @@
 {
   "name": "dailytrack",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "private": true,
   "description": "DailyTrack: a local-first habit tracker PWA with Monkeytype themes, streaks, notes and insights.",
   "author": "apache2op",

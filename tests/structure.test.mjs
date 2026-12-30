@@ -35,7 +35,8 @@ test('structure: service worker precache lists every module and existing asset',
 
   for (const entry of entries) {
     if (entry === './') continue;
-    assert.ok(fs.existsSync(path.join(root, entry)), `APP_SHELL entry missing on disk: ${entry}`);
+    const filePath = entry.split('?')[0];
+    assert.ok(fs.existsSync(path.join(root, filePath)), `APP_SHELL entry missing on disk: ${entry}`);
   }
 
   const expectedModules = modules

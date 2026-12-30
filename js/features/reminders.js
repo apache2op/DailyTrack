@@ -102,8 +102,8 @@ export async function checkReminders(store, now = new Date()) {
       : `A small step still counts, log what you can for ${formatTimeLabel(habit.reminder.time)}.`;
     const ok = await showNotification(title, {
       body,
-      icon: './icons/192.png',
-      badge: './icons/badge-96.png',
+      icon: './icons/192.png?v=3.2.2',
+      badge: './icons/badge-96.png?v=3.2.2',
       tag: key,
       data: { url: './#/today' },
     });

@@ -1,5 +1,5 @@
 /* DailyTrack v3 service worker, app shell + offline support. */
-const VERSION = 'dailytrack-v3.2.1';
+const VERSION = 'dailytrack-v3.2.2';
 
 const APP_SHELL = [
   './',
@@ -14,16 +14,16 @@ const APP_SHELL = [
   './assets/fonts/lexend-deca.woff2',
   './assets/fonts/OFL-RobotoMono.txt',
   './assets/fonts/OFL-LexendDeca.txt',
-  './icons/logo.svg',
-  './icons/logo-mono.svg',
-  './icons/16.png',
-  './icons/18.png',
-  './icons/32.png',
-  './icons/180.png',
-  './icons/192.png',
-  './icons/512.png',
-  './icons/maskable-512.png',
-  './icons/badge-96.png',
+  './icons/logo.svg?v=3.2.2',
+  './icons/logo-mono.svg?v=3.2.2',
+  './icons/16.png?v=3.2.2',
+  './icons/18.png?v=3.2.2',
+  './icons/32.png?v=3.2.2',
+  './icons/180.png?v=3.2.2',
+  './icons/192.png?v=3.2.2',
+  './icons/512.png?v=3.2.2',
+  './icons/maskable-512.png?v=3.2.2',
+  './icons/badge-96.png?v=3.2.2',
   './js/main.js',
   './js/data/db.js',
   './js/data/store.js',

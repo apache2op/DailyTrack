@@ -1,6 +1,6 @@
 // Static design/preset data for DailyTrack v3.
 
-export const APP_VERSION = '3.2.1';
+export const APP_VERSION = '3.2.2';
 
 export const COLORS = [
   { id: 'ember', name: 'Ember', value: '#E06A1F' },
