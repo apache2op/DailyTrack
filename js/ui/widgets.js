@@ -1,10 +1,10 @@
 // Reusable visual widgets shared by multiple views.
 import {
   addDays, weekdayOf, WEEKDAY_SHORT, formatDateMedium,
-} from './dates.js';
+} from '../core/dates.js';
 import { iconSvg } from './icons.js';
-import { getDayAggregate } from './stats.js';
-import { esc, clamp01 } from './util.js';
+import { getDayAggregate } from '../core/stats.js';
+import { esc, clamp01 } from '../core/util.js';
 import { ringHtml } from './ui.js';
 
 export function weekStripHtml(weekDates, { habits, entries, today, weekStart = 1, className = '' } = {}) {

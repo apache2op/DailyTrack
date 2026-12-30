@@ -1,17 +1,17 @@
 // DailyTrack v3 entry point: boot, routing, shell, delegated actions, keyboard.
-import { store, needsOnboarding, sanitizeImportedData } from './store.js';
+import { store, needsOnboarding, sanitizeImportedData } from './data/store.js';
 import {
   todayISO, addDays, formatDateLong, formatDateMedium, formatClock, greetingFor,
-} from './dates.js';
+} from './core/dates.js';
 import {
   getTodaySummary, getStreaks, getFlameInfo, isSuccess,
-} from './stats.js';
-import { ICON_SPRITE } from './icons.js';
-import { applyTheme, watchSystemTheme, resolveTheme } from './theme.js';
+} from './core/stats.js';
+import { ICON_SPRITE } from './ui/icons.js';
+import { applyTheme, watchSystemTheme, resolveTheme } from './ui/theme.js';
 import {
   icon, brandLockup, logoSvg, showToast, closeModal, isModalOpen, flameLabel,
-} from './ui.js';
-import { APP_VERSION } from './templates.js';
+} from './ui/ui.js';
+import { APP_VERSION } from './core/templates.js';
 import { renderToday } from './views/today.js';
 import { renderTracker } from './views/tracker.js';
 import { renderInsights } from './views/insights.js';
@@ -25,13 +25,13 @@ import { openOnboarding } from './dialogs/onboarding.js';
 import { openCommandPalette } from './dialogs/command.js';
 import { openConfirm } from './dialogs/confirm.js';
 import { openThemePicker, openThemePalette } from './dialogs/themePicker.js';
-import { themeDisplayName } from './themes.js';
-import { downloadJSONBackup, downloadCSVExport } from './downloads.js';
-import { downloadRecapCard } from './recap.js';
+import { themeDisplayName } from './ui/themes.js';
+import { downloadJSONBackup, downloadCSVExport } from './features/downloads.js';
+import { downloadRecapCard } from './features/recap.js';
 import {
   startReminderScheduler, enableNotifications, downloadHabitICS, notificationsSupported, notificationPermission,
-} from './reminders.js';
-import { esc, formatNum, roundTo, clamp } from './util.js';
+} from './features/reminders.js';
+import { esc, formatNum, roundTo, clamp } from './core/util.js';
 
 const app = document.getElementById('app');
 const PAGES = new Set(['today', 'tracker', 'insights', 'journal', 'settings']);

@@ -6,7 +6,7 @@ import {
   getHabitConsistency, getDayAggregate, getBestFlameHabit,
   getHabitHeatmap, getAggregateHeatmap, getWeeklyReview, getWeeklyTrend,
   getWeekdayPattern, countWeekSuccesses,
-} from '../js/stats.js';
+} from '../js/core/stats.js';
 
 function habit(overrides = {}) {
   return {

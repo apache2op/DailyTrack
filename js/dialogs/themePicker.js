@@ -1,13 +1,13 @@
-import { store } from '../store.js';
-import { openModal, icon, showToast, themeSwatchHtml } from '../ui.js';
+import { store } from '../data/store.js';
+import { openModal, icon, showToast, themeSwatchHtml } from '../ui/ui.js';
 import { bindCloseButtons } from './common.js';
 import {
   THEME_MAP, THEME_COLOR_KEYS, themeDisplayName,
-} from '../themes.js';
+} from '../ui/themes.js';
 import {
   SORTED_THEMES, resolveTheme, previewThemeColors, previewThemeName, applyTheme, normalizeCustomTheme, normalizeThemeName, ensureContrast,
-} from '../theme.js';
-import { esc } from '../util.js';
+} from '../ui/theme.js';
+import { esc } from '../core/util.js';
 
 const COLOR_LABELS = {
   bg: 'background',

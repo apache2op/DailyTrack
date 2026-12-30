@@ -1,11 +1,11 @@
 // Generate a shareable weekly recap image locally with Canvas. No server needed.
-import { store } from './store.js';
-import { todayISO, formatWeekRange, startOfWeek, addDays, formatDateMedium } from './dates.js';
+import { store } from '../data/store.js';
+import { todayISO, formatWeekRange, startOfWeek, addDays, formatDateMedium } from '../core/dates.js';
 import {
   getWeeklyReview, getBestFlameHabit, getDayAggregate,
-} from './stats.js';
-import { downloadBlob } from './util.js';
-import { accessiblePalette, resolveTheme } from './theme.js';
+} from '../core/stats.js';
+import { downloadBlob } from '../core/util.js';
+import { accessiblePalette, resolveTheme } from '../ui/theme.js';
 
 const TIER_SCALES = { spark: 0.58, small: 0.7, medium: 0.82, big: 0.94, mega: 1.06 };
 

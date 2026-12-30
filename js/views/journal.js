@@ -1,9 +1,9 @@
 // Journal: searchable, filterable timeline of daily reflections + habit notes.
 import {
   todayISO, formatDateLong, formatDateMedium, formatTimestamp, addDays,
-} from '../dates.js';
-import { icon, tileHtml, statusMeta } from '../ui.js';
-import { esc } from '../util.js';
+} from '../core/dates.js';
+import { icon, tileHtml, statusMeta } from '../ui/ui.js';
+import { esc } from '../core/util.js';
 
 function getFilterState(ui) {
   const f = ui?.journalFilters || {};

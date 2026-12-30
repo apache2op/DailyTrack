@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
   addDays, startOfWeek, getWeekDates, diffDays, weekdayOf, monthMatrix,
   formatWeekRange, formatClock, timeToMinutes, minutesToTime, isValidISODate,
-} from '../js/dates.js';
+} from '../js/core/dates.js';
 
 test('dates: local ISO arithmetic crosses month and year boundaries', () => {
   assert.equal(addDays('2026-12-31', 1), '2027-01-01');

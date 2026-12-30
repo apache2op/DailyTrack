@@ -1,8 +1,8 @@
-import { store } from '../store.js';
-import { todayISO, formatDateLong } from '../dates.js';
-import { openModal, icon, showToast } from '../ui.js';
+import { store } from '../data/store.js';
+import { todayISO, formatDateLong } from '../core/dates.js';
+import { openModal, icon, showToast } from '../ui/ui.js';
 import { bindCloseButtons } from './common.js';
-import { esc, debounce } from '../util.js';
+import { esc, debounce } from '../core/util.js';
 
 const MOOD_LABELS = ['Low', 'Rough', 'Okay', 'Good', 'Great'];
 const ENERGY_LABELS = ['Empty', 'Low', 'Medium', 'Good', 'High'];

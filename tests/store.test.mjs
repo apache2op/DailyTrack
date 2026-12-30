@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { migrateV2Habits, sanitizeImportedData, normalizeHabitFields } from '../js/store.js';
-import { buildCSV, escapeCSV } from '../js/exporters.js';
+import { migrateV2Habits, sanitizeImportedData, normalizeHabitFields } from '../js/data/store.js';
+import { buildCSV, escapeCSV } from '../js/data/exporters.js';
 
 test('v2 migration converts month arrays and notes, preserving history', () => {
   const raw = [

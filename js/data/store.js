@@ -2,18 +2,18 @@
 import * as db from './db.js';
 import {
   todayISO, nowISO, toISO, daysInMonth, isValidISODate, normalizeTime, addDays,
-} from './dates.js';
+} from '../core/dates.js';
 import {
   DEFAULT_COLOR, DEFAULT_ICON, ICON_IDS, TIME_GROUP_IDS, getTemplate, guessIconForName,
-} from './templates.js';
-import { normalizeSchedule, isPausedOn } from './schedule.js';
-import { isSuccess } from './stats.js';
+} from '../core/templates.js';
+import { normalizeSchedule, isPausedOn } from '../core/schedule.js';
+import { isSuccess } from '../core/stats.js';
 import { buildCSV, csvFilename, jsonFilename } from './exporters.js';
-import { deepClone, isHexColor, roundTo, sortByOrder, uid } from './util.js';
-import { normalizeCustomTheme, normalizeThemeName } from './theme.js';
+import { deepClone, isHexColor, roundTo, sortByOrder, uid } from '../core/util.js';
+import { normalizeCustomTheme, normalizeThemeName } from '../ui/theme.js';
 import {
   DEFAULT_LIGHT_THEME, DEFAULT_DARK_THEME, isThemeName,
-} from './themes.js';
+} from '../ui/themes.js';
 
 export const SCHEMA_VERSION = 3;
 export const DEFAULT_SETTINGS = Object.freeze({

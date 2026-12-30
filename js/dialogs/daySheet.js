@@ -1,14 +1,14 @@
-import { store } from '../store.js';
+import { store } from '../data/store.js';
 import {
   todayISO, formatDateLong, formatDateMedium, addDays, diffDays,
-} from '../dates.js';
+} from '../core/dates.js';
 import {
   scheduleLabel, isPausedOn, isWeeklyFlexible, targetSummary, minimumSummary,
-} from '../schedule.js';
-import { getStreaks, getFlameInfo, isSuccess } from '../stats.js';
-import { openModal, icon, tileHtml, showToast, flameSvg } from '../ui.js';
+} from '../core/schedule.js';
+import { getStreaks, getFlameInfo, isSuccess } from '../core/stats.js';
+import { openModal, icon, tileHtml, showToast, flameSvg } from '../ui/ui.js';
 import { bindCloseButtons, setFormError } from './common.js';
-import { esc, formatNum, roundTo, clamp } from '../util.js';
+import { esc, formatNum, roundTo, clamp } from '../core/util.js';
 
 export function openDaySheet(habitId, date) {
   const habit = store.getHabit(habitId);

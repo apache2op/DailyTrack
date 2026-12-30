@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { buildHabitICS } from '../js/reminders.js';
+import { buildHabitICS } from '../js/features/reminders.js';
 
 function habit(overrides = {}) {
   return {

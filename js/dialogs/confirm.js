@@ -1,6 +1,6 @@
-import { openModal, icon, showToast } from '../ui.js';
+import { openModal, icon, showToast } from '../ui/ui.js';
 import { bindCloseButtons } from './common.js';
-import { esc } from '../util.js';
+import { esc } from '../core/util.js';
 
 export function openConfirm({
   title = 'Are you sure?',
