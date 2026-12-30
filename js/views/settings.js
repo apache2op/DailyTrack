@@ -217,6 +217,7 @@ export function renderSettings({ store }) {
         <span>${icon('shield')} Private</span>
         <span>${icon('cloud')} Offline-ready</span>
         <span>${icon('heart')} Open source</span>
+        <a href="https://github.com/apache2op/DailyTrack" target="_blank" rel="noopener noreferrer">${icon('github')} github</a>
       </div>
     </div>
     <span class="about-watermark" aria-hidden="true">${logoSvg()}</span>

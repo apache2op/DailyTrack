@@ -68,6 +68,7 @@ export const ICON_SPRITE = `
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></symbol>
   <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17h1.1a2 2 0 0 0 1.8-2.9c-.3-.6-.9-.9-1.2-1.4-.4-.7.1-1.6.9-1.6h1.6a4.2 4.2 0 0 0 4.3-4.2C20.5 6.8 16.6 3.5 12 3.5z"/><circle cx="7.7" cy="12" r="1"/><circle cx="9.6" cy="7.8" r="1"/><circle cx="14" cy="7.1" r="1"/></symbol>
   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.3-3.76-1.3-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.68.08-.68 1.12.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.94.1-.72.4-1.22.7-1.5-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.1-2.96 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.6 1.54.22 2.68.1 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.6 5.24-5.1 5.52.42.36.78 1.06.78 2.14v3.18c0 .3.2.64.76.54A11.2 11.2 0 0 0 12 .8z"/></symbol>
   <symbol id="logo-dt" viewBox="0 0 64 64">
     <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 19Q5 5 19 5h26q14 0 14 14v26q0 14-14 14H19Q5 59 5 45Z" stroke-width="4.6"/>
